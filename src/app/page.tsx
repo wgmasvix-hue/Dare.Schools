@@ -41,7 +41,7 @@ export default function Home() {
           <a href="#library">📚 <span>Library</span></a>
           <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">🤖 <span>Bernice AI Tutor</span></a>
         </nav>
-        <div className="header-tools"><a className="header-search" href="#library" aria-label="Find learning resources">🔎</a><a className="header-signin" href="#signin">Let's learn! <span>→</span></a></div>
+        <div className="header-tools"><a className="header-search" href="#library" aria-label="Find learning resources">🔎</a><a className="header-signin" href="#signin">Let&apos;s learn! <span>→</span></a></div>
       </header>
 
       <section className="school-hero">
@@ -65,7 +65,7 @@ export default function Home() {
         <div className="section-heading"><span className="eyebrow">PICK YOUR PATH</span><h2>Where are you on your <em>learning journey?</em></h2><p>There is a special place for every stage. Choose yours and let's get started!</p></div>
         <div className="school-paths">
           <article className="school-path primary-path" id="primary">
-            <div className="path-emoji">🦋</div><div className="path-copy"><span className="path-kicker">FOR OUR LITTLE EXPLORERS</span><h3>DARE Primary</h3><p>Stories, colourful lessons, activities and fun ways to practise.</p><div className="grade-pills"><span>Grade 1</span><span>Grade 2</span><span>Grade 3</span><span>Grade 4</span><span>Grade 5</span><span>Grade 6</span><span>Grade 7</span></div><a href="#library">Let's explore <b>→</b></a></div>
+            <div className="path-emoji">🦋</div><div className="path-copy"><span className="path-kicker">FOR OUR LITTLE EXPLORERS</span><h3>DARE Primary</h3><p>Stories, colourful lessons, activities and fun ways to practise.</p><div className="grade-pills"><span>Grade 1</span><span>Grade 2</span><span>Grade 3</span><span>Grade 4</span><span>Grade 5</span><span>Grade 6</span><span>Grade 7</span></div><a href="#library">Let&apos;s explore <b>→</b></a></div>
           </article>
           <article className="school-path secondary-path" id="secondary">
             <div className="path-emoji">🚀</div><div className="path-copy"><span className="path-kicker">FOR OUR BIG THINKERS</span><h3>DARE High School</h3><p>Study guides, revision notes, exam practice and tools to reach your goals.</p><div className="grade-pills"><span>Form 1</span><span>Form 2</span><span>Form 3</span><span>Form 4</span><span>Form 5</span><span>Form 6</span></div><a href="#library">Start learning <b>→</b></a></div>
@@ -79,7 +79,7 @@ export default function Home() {
           <span>🔎</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search for a subject or topic..." aria-label="Search for a subject or topic"/><button type="submit">Find it!</button>
         </form>
         <div className="subject-filter"><button className={activeSubject === "All" ? "selected" : ""} onClick={() => setActiveSubject("All")}>🌟 All subjects</button>{subjects.map((s) => <button key={s.name} className={activeSubject === s.name ? "selected" : ""} onClick={() => setActiveSubject(s.name)}>{s.icon} {s.name}</button>)}</div>
-        <div className="subject-grid" id="subject-grid">{filtered.map((s) => <button className={"subject-card "+s.tone} key={s.name} onClick={() => setActiveSubject(s.name)}><span className="subject-symbol">{s.icon}</span><b>{s.name}</b><small>{s.description}</small><i>Explore →</i></button>)}{filtered.length === 0 && <p className="no-subjects">We couldn't find that yet. Try another word! 💛</p>}</div>
+        <div className="subject-grid" id="subject-grid">{filtered.map((s) => <button className={"subject-card "+s.tone} key={s.name} onClick={() => setActiveSubject(s.name)}><span className="subject-symbol">{s.icon}</span><b>{s.name}</b><small>{s.description}</small><i>Explore →</i></button>)}{filtered.length === 0 && <p className="no-subjects">We couldn&apos;t find that yet. Try another word! 💛</p>}</div>
       </section>
 
       <section className="tutor-section" id="tutor"><div className="tutor-mascot">🤖</div><div><span className="eyebrow">YOUR FRIENDLY AI LEARNING COMPANION</span><h2>Meet <em>Bernice!</em></h2><p>Bernice is the DARE Schools AI tutor. Ask questions, get step-by-step explanations, practise school topics and build confidence as you learn.</p><a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Start learning with Bernice <b>→</b></a><small>Bernice opens in her own dedicated learning space.</small></div><div className="tutor-stars">✨ 💡 ⭐</div></section>
