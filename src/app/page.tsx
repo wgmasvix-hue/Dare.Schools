@@ -41,7 +41,7 @@ export default function Home() {
           <a href="#library">📚 <span>Library</span></a><a href="#syllabus">🧭 <span>Syllabus</span></a>
           <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">🌟 <span>Bernice for Learners</span></a>
         </nav>
-        <div className="header-tools"><a className="header-search" href="#library" aria-label="Find learning resources">🔎</a><a className="header-signin" href="#signin">Let&apos;s learn! <span>→</span></a></div>
+        <div className="header-tools"><a className="header-search" href="#library" aria-label="Find learning resources">🔎</a><a className="header-signin" href="#journey">Choose your class <span>→</span></a></div>
       </header>
 
       <section className="school-hero">
@@ -62,13 +62,13 @@ export default function Home() {
       </section>
 
       <section className="journey-section" id="journey">
-        <div className="section-heading"><span className="eyebrow">PICK YOUR PATH</span><h2>Where are you on your <em>learning journey?</em></h2><p>There is a special place for every stage. Choose yours and let's get started!</p></div>
+        <div className="section-heading"><span className="eyebrow">PICK YOUR PATH</span><h2>Where are you on your <em>learning journey?</em></h2><p>Choose your exact grade or form. Bernice will open with your school level already selected!</p></div>
         <div className="school-paths">
           <article className="school-path primary-path" id="primary">
-            <div className="path-emoji">🦋</div><div className="path-copy"><span className="path-kicker">FOR OUR LITTLE EXPLORERS</span><h3>DARE Primary</h3><p>Stories, colourful lessons, activities and fun ways to practise.</p><div className="grade-pills"><span>Grade 1</span><span>Grade 2</span><span>Grade 3</span><span>Grade 4</span><span>Grade 5</span><span>Grade 6</span><span>Grade 7</span></div><a href="#library">Let&apos;s explore <b>→</b></a></div>
+            <div className="path-emoji">🦋</div><div className="path-copy"><span className="path-kicker">FOR OUR LITTLE EXPLORERS</span><h3>DARE Primary</h3><p>Stories, colourful lessons, activities and fun ways to practise.</p><div className="grade-pills"><a href="https://bernice.dare.co.zw/?level=Grade%201" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Grade 1">Grade 1</a><a href="https://bernice.dare.co.zw/?level=Grade%202" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Grade 2">Grade 2</a><a href="https://bernice.dare.co.zw/?level=Grade%203" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Grade 3">Grade 3</a><a href="https://bernice.dare.co.zw/?level=Grade%204" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Grade 4">Grade 4</a><a href="https://bernice.dare.co.zw/?level=Grade%205" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Grade 5">Grade 5</a><a href="https://bernice.dare.co.zw/?level=Grade%206" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Grade 6">Grade 6</a><a href="https://bernice.dare.co.zw/?level=Grade%207" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Grade 7">Grade 7</a></div><a href="#library">Let&apos;s explore <b>→</b></a></div>
           </article>
           <article className="school-path secondary-path" id="secondary">
-            <div className="path-emoji">🚀</div><div className="path-copy"><span className="path-kicker">FOR OUR BIG THINKERS</span><h3>DARE High School</h3><p>Study guides, revision notes, exam practice and tools to reach your goals.</p><div className="grade-pills"><span>Form 1</span><span>Form 2</span><span>Form 3</span><span>Form 4</span><span>Form 5</span><span>Form 6</span></div><a href="#library">Start learning <b>→</b></a></div>
+            <div className="path-emoji">🚀</div><div className="path-copy"><span className="path-kicker">FOR OUR BIG THINKERS</span><h3>DARE High School</h3><p>Study guides, revision notes, exam practice and tools to reach your goals.</p><div className="grade-pills"><a href="https://bernice.dare.co.zw/?level=Form%201" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Form 1">Form 1</a><a href="https://bernice.dare.co.zw/?level=Form%202" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Form 2">Form 2</a><a href="https://bernice.dare.co.zw/?level=Form%203" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Form 3">Form 3</a><a href="https://bernice.dare.co.zw/?level=Form%204" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Form 4">Form 4</a><a href="https://bernice.dare.co.zw/?level=Form%205" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Form 5">Form 5</a><a href="https://bernice.dare.co.zw/?level=Form%206" target="_blank" rel="noopener noreferrer" aria-label="Start learning as Form 6">Form 6</a></div><a href="#library">Start learning <b>→</b></a></div>
           </article>
         </div>
       </section>
