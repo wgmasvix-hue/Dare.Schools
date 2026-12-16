@@ -20,7 +20,7 @@ const shortcuts = [
   { label: "Textbooks", icon: "📚", href: "#library", tone: "sky" },
   { label: "Past papers", icon: "✏️", href: "#library", tone: "sun" },
   { label: "Fun activities", icon: "🧩", href: "#activities", tone: "lilac" },
-  { label: "Ask a tutor", icon: "🤖", href: "#tutor", tone: "mint" },
+  { label: "Meet Bernice", icon: "🤖", href: "#tutor", tone: "mint" },
 ];
 export default function Home() {
   const [search, setSearch] = useState("");
@@ -39,7 +39,7 @@ export default function Home() {
           <a href="#primary">🌈 <span>Primary</span></a>
           <a href="#secondary">🎓 <span>High School</span></a>
           <a href="#library">📚 <span>Library</span></a>
-          <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">🤖 <span>Bernice AI Tutor</span></a>
+          <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">🌟 <span>Bernice for Learners</span></a>
         </nav>
         <div className="header-tools"><a className="header-search" href="#library" aria-label="Find learning resources">🔎</a><a className="header-signin" href="#signin">Let&apos;s learn! <span>→</span></a></div>
       </header>
@@ -50,7 +50,7 @@ export default function Home() {
           <span className="hero-kicker"><span>✨</span> BIG IDEAS START HERE</span>
           <h1>Hello, <em>curious minds!</em></h1>
           <p className="hero-intro">A bright world of books, stories and discoveries — made for every learner in Zimbabwe.</p>
-          <div className="hero-actions"><a className="hero-primary" href="#library">Explore the library <span>→</span></a><a className="hero-secondary" href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Meet Bernice, your AI tutor 🤖</a></div>
+          <div className="hero-actions"><a className="hero-primary" href="#library">Explore the library <span>→</span></a><a className="hero-secondary" href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Meet Bernice, your friendly learning buddy 🌟</a></div>
           <div className="hero-friends"><span>👧🏽</span><span>👦🏾</span><span>🧒🏿</span><p><b>Every learner belongs here!</b><small>Learn at your own pace. Keep being curious.</small></p></div>
         </div>
         <div className="hero-picture" role="img" aria-label="Happy school learners reading and learning together" />
@@ -82,7 +82,7 @@ export default function Home() {
         <div className="subject-grid" id="subject-grid">{filtered.map((s) => <button className={"subject-card "+s.tone} key={s.name} onClick={() => setActiveSubject(s.name)}><span className="subject-symbol">{s.icon}</span><b>{s.name}</b><small>{s.description}</small><i>Explore →</i></button>)}{filtered.length === 0 && <p className="no-subjects">We couldn&apos;t find that yet. Try another word! 💛</p>}</div>
       </section>
 
-      <section className="tutor-section" id="tutor"><div className="tutor-mascot">🤖</div><div><span className="eyebrow">YOUR FRIENDLY AI LEARNING COMPANION</span><h2>Meet <em>Bernice!</em></h2><p>Bernice is the DARE Schools AI tutor. Ask questions, get step-by-step explanations, practise school topics and build confidence as you learn.</p><a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Start learning with Bernice <b>→</b></a><small>Bernice opens in her own dedicated learning space.</small></div><div className="tutor-stars">✨ 💡 ⭐</div></section>
+      <section className="tutor-section" id="tutor"><div className="tutor-mascot">🦉</div><div><span className="eyebrow">A FRIENDLY HELPER FOR EVERY SCHOOL LEVEL</span><h2>Learn with <em>Bernice!</em></h2><p>Meet Bernice, your kind and patient AI learning buddy. Whether you are in Grade 1 or Form 6, she can explain tricky ideas in simple steps, help with homework and give you practice questions at your level.</p><div className="bernice-levels"><span>🧸 Grades 1–3</span><span>🦋 Grades 4–7</span><span>🚀 Forms 1–6</span></div><a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Let’s learn with Bernice <b>→</b></a><small>Ask questions, learn at your own pace and remember: mistakes help your brain grow!</small></div><div className="tutor-stars">✨ 💡 ⭐</div></section>
 
       <section className="promise-section" id="activities"><div className="section-heading"><span className="eyebrow">LEARNING SHOULD FEEL GOOD</span><h2>Big dreams grow from <em>little discoveries.</em></h2><p>DARE Schools brings Zimbabwean learners and teachers together with resources that make learning easier to enjoy.</p></div><div className="promise-grid"><article><span>🇿🇼</span><b>Made for Zimbabwe</b><p>Learning journeys shaped around our school levels and subjects.</p></article><article><span>💛</span><b>A place for everyone</b><p>Welcoming, clear and easy to use on phones, tablets and computers.</p></article><article><span>🌱</span><b>Grow every day</b><p>Read, practise, ask questions and celebrate your progress.</p></article></div></section>
 
