@@ -25,3 +25,156 @@
 .syllabus-section{padding:48px clamp(18px,7vw,100px);background:#f4f8ff}.syllabus-grid{max-width:1100px;margin:25px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.syllabus-card{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:22px;border:1px solid #e4eaf0;border-radius:22px;background:#fff;box-shadow:0 6px 20px #183d5a0a}.syllabus-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#edf7ff;font-size:31px}.syllabus-card small{font-size:9px;letter-spacing:.13em;font-weight:1000;color:#16865a}.syllabus-card h3{font-family:'Baloo 2',var(--font);font-size:24px;margin:3px 0;color:#193e5c}.syllabus-card p{font-size:12px;line-height:1.6;color:#64798a;margin:0 0 12px}.syllabus-card a,.syllabus-sources a{font-size:11px;font-weight:1000;color:#137b54;text-decoration:underline;text-underline-offset:3px}.syllabus-note{max-width:1100px;margin:0 auto 18px;padding:17px 20px;border-radius:18px;background:#fff7df;display:flex;gap:12px;align-items:flex-start}.syllabus-note>span{font-size:23px}.syllabus-note p{margin:0;font-size:11px;line-height:1.7;color:#66552e}.syllabus-sources{max-width:1100px;margin:auto;display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:14px 2px}.syllabus-sources>b{font-size:9px;letter-spacing:.12em;color:#728394}@media(max-width:720px){.syllabus-section{padding:36px 14px}.syllabus-grid{grid-template-columns:1fr;gap:10px}.syllabus-card{padding:16px;grid-template-columns:52px 1fr;gap:12px}.syllabus-icon{width:48px;height:48px;font-size:25px}.syllabus-card h3{font-size:21px}.syllabus-note{padding:14px}.syllabus-sources{gap:10px;flex-direction:column;align-items:flex-start}}
 
 .grade-pills a{display:inline-flex;text-decoration:none;transition:transform .18s,box-shadow .18s}.grade-pills a:hover{transform:translateY(-2px);box-shadow:0 4px 10px #183d5a1a}.grade-pills a:focus-visible{outline:3px solid #16865a;outline-offset:3px}
+
+
+/* =========================================================
+   DARE SCHOOLS — AFRICENTRIC DESIGN SYSTEM
+   Rooted in African knowledge; open to the world.
+   ========================================================= */
+:root{
+  --ink:#172f2b;--muted:#64756d;--navy:#173b35;--green:#176b4b;
+  --gold:#d6a33d;--clay:#b85e3d;--paper:#fbf8ef;--line:#e8e1d2;
+  --round:22px;--font:'Nunito',Arial,sans-serif;
+  --africa-cream:#fbf8ef;--africa-forest:#173b35;--africa-gold:#d6a33d;
+}
+html{scroll-padding-top:120px}
+body,.school-site{background:var(--paper);color:var(--ink)}
+.school-site{background:var(--paper)}
+.top-note{background:var(--navy);color:#f6e9c9;letter-spacing:.035em;font-size:11px}
+.note-right{color:#e4c77f}
+.school-header{background:#fbf8efee;border-bottom:1px solid #dcd4c3;box-shadow:0 7px 25px #1b38200b;backdrop-filter:blur(14px)}
+.school-brand img{filter:none}
+.brand-description{color:#8b6540;border-color:#d8c9aa}
+.school-nav a{color:#50645a;border-radius:10px}
+.school-nav a:hover,.school-nav .nav-current{background:#e7efe5;color:#14583e}
+.header-search{background:#f3efe4;border-color:#e3d9c4;border-radius:13px}
+.header-signin{background:var(--gold);color:#2e291b;border-radius:12px;box-shadow:0 3px 0 #b78228}
+.school-hero{
+ min-height:500px;padding:70px clamp(22px,9vw,140px);
+ background-color:#eee9d9;
+ background-image:linear-gradient(110deg,#f5f0df 0%,#f3eddd 52%,#e6eee3 100%),
+ repeating-linear-gradient(45deg,transparent 0 18px,#d6a33d10 18px 20px);
+}
+.school-hero:before{content:"";position:absolute;inset:0;z-index:0;opacity:.24;pointer-events:none;
+ background-image:repeating-linear-gradient(135deg,transparent 0 28px,#9a774022 28px 30px,transparent 30px 56px);
+ mask-image:linear-gradient(90deg,#000,transparent 75%)}
+.hero-content{width:min(660px,64%)}
+.hero-kicker,.eyebrow{color:#176b4b;letter-spacing:.15em}
+.hero-kicker{border:1px solid #d8c89f;background:#fffaf0;box-shadow:0 5px 18px #47371b0c;border-radius:8px}
+.hero-content h1,.section-heading h2,.tutor-section h2,.final-banner h2,.path-copy h3,.syllabus-card h3{
+ font-family:'Baloo 2',Georgia,serif;letter-spacing:-.025em
+}
+.hero-content h1{color:#173b35;font-size:clamp(48px,6.5vw,82px);line-height:.98}
+.hero-content h1 em,.section-heading h2 em,.tutor-section h2 em,.final-banner h2 em{color:#a95736}
+.hero-intro{color:#586a5e;font-size:17px}
+.hero-primary,.path-copy>a,.tutor-section a,.final-banner>a{background:#176b4b;box-shadow:0 4px 0 #104b35;border-radius:11px}
+.hero-primary:hover,.path-copy>a:hover,.tutor-section a:hover,.final-banner>a:hover{background:#0f583c}
+.hero-secondary{color:#77583a}
+.hero-friends>span{border:2px solid #f5edda}
+.hero-friends p{color:#314d3e}
+.hero-friends small{color:#7c7869}
+.hero-picture{border-radius:46% 46% 0 0;box-shadow:0 0 0 10px #fff9e8,0 18px 45px #293b2b22}
+.hero-caption{border:1px solid #e6d9ba;color:#5d624f;border-radius:10px}
+.hero-sun,.hero-book,.hero-pencil,.hero-star{filter:none}
+.shortcut-strip{background:#fbf8ef;padding-top:24px;padding-bottom:24px}
+.shortcut{border-color:#e6dece;border-radius:13px;background:#fffdf8;box-shadow:0 5px 18px #44371b08}
+.shortcut:hover{border-color:#d4b66f;box-shadow:0 10px 22px #44371b12}
+.shortcut>span{border-radius:11px;background:#f2ead7!important}
+.shortcut b{color:#304c3e}
+.shortcut i{color:#a66b36}
+.journey-section{background:#f0f2e8;border-top:1px solid #e5e4d6;border-bottom:1px solid #e5e4d6}
+.section-heading h2,.tutor-section h2{color:#173b35}
+.section-heading>p,.tutor-section>div>p{color:#657268}
+.school-path{border-radius:17px;box-shadow:0 10px 28px #263b2b0d}
+.primary-path{background:#f7f0dc;border:1px solid #e4d1a0}
+.secondary-path{background:#e9efe9;border:1px solid #cbd9ce}
+.path-emoji{border-radius:15px;box-shadow:none;background:#fffaf0}
+.path-kicker{color:#946a27}
+.secondary-path .path-kicker{color:#47705a}
+.path-copy h3{color:#24483a}
+.path-copy p{color:#66736a}
+.grade-pills span,.grade-pills a{color:#6e5325;border-color:#e8d7ad;border-radius:8px}
+.secondary-path .grade-pills span,.secondary-path .grade-pills a{color:#315c46;border-color:#cfddd0}
+.path-copy>a{border-radius:9px}
+.secondary-path .path-copy>a{background:#315f49;box-shadow:0 4px 0 #244735}
+.subject-section{background:#fbf8ef}
+.hero-search{border:1px solid #ded5c3;border-radius:13px;background:#fffdf8}
+.hero-search:focus-within{border-color:#b88c3c;box-shadow:0 0 0 3px #d6a33d22}
+.hero-search input{color:#263f34}
+.hero-search button{background:#d6a33d;color:#302919;border-radius:9px}
+.subject-filter button{border-color:#e2dacb;color:#59695e;border-radius:9px}
+.subject-filter button.selected{background:#e6efe4;border-color:#a9c6ad;color:#15583e}
+.subject-card{border-color:#e7dfd0;border-radius:15px;box-shadow:0 5px 15px #3d392608}
+.subject-card.sun{background:#f8f1df;border-color:#e9d8aa}
+.subject-card.mint,.subject-card.leaf{background:#edf2e9;border-color:#d6e0d1}
+.subject-card.sky{background:#edf1ed;border-color:#d9e0d8}
+.subject-card.peach{background:#f7ece4;border-color:#ead6c8}
+.subject-card.lilac{background:#f0ece6;border-color:#e2d9cc}
+.subject-card b{color:#274a3b}
+.subject-card small{color:#6e786e}
+.subject-card i{color:#176b4b}
+.tutor-section{background:linear-gradient(110deg,#e9efe4,#f5edda);border:1px solid #e0d8c4;border-radius:20px}
+.tutor-mascot{background:#fffaf0;border-radius:22px;box-shadow:0 7px 18px #263b2b10}
+.bernice-levels span{border-color:#d9dfcd;background:#fffaf0;color:#315d45;border-radius:9px}
+.tutor-section a{border-radius:9px}
+.tutor-section small{color:#69766b}
+.promise-section{background:#f2eee2}
+.promise-grid article{border:1px solid #e5dcc8;border-radius:15px;box-shadow:0 5px 18px #40361f08}
+.promise-grid b{color:#274b3b}
+.promise-grid p{color:#6d786e}
+.syllabus-section{background:#edf1e9}
+.syllabus-card{border-color:#dce3d8;border-radius:16px;box-shadow:0 6px 18px #263b2b08}
+.syllabus-icon{background:#f5edda;border-radius:13px}
+.syllabus-card small{color:#176b4b}
+.syllabus-card h3{color:#234b3a}
+.syllabus-card p{color:#69766c}
+.syllabus-card a,.syllabus-sources a{color:#176b4b}
+.syllabus-note{background:#f7efd9;border:1px solid #e8d7aa;border-radius:13px}
+.syllabus-note p{color:#65583b}
+.syllabus-sources>b{color:#6c776c}
+.final-banner{background:#173b35;position:relative;overflow:hidden}
+.final-banner:before,.final-banner:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #d6a33d45;border-radius:50%;pointer-events:none}
+.final-banner:before{left:-130px;top:-150px;box-shadow:0 0 0 18px #d6a33d0b,0 0 0 38px #d6a33d0b}
+.final-banner:after{right:-130px;bottom:-170px;box-shadow:0 0 0 18px #d6a33d0b,0 0 0 38px #d6a33d0b}
+.final-banner>span{color:#e5c477}
+.final-banner h2{color:#fff8e9}
+.final-banner h2 em{color:#e4b84f}
+.final-banner>p{color:#d2ded3}
+.final-banner>a{background:#d6a33d;color:#2e291b;box-shadow:0 4px 0 #a87928}
+.school-footer{background:#102e29;border-top:4px solid #c89b43}
+.footer-identity span{color:#d4ded4}
+.footer-identity span b,.footer-links>b,.footer-about>b{color:#e3bd65}
+.footer-links a{color:#e1e9df}
+.footer-about p{color:#c8d5ca}
+.footer-bottom{border-color:#49645a;color:#c4d1c5}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #bd8b32;outline-offset:3px}
+button{ -webkit-tap-highlight-color:transparent }
+::selection{background:#d6a33d55;color:#173b35}
+@media(max-width:1050px){
+ .school-hero{padding-left:6vw;padding-right:6vw}
+ .hero-picture{right:3%;width:36%}
+ .school-nav a{font-size:10px}
+}
+@media(max-width:720px){
+ .top-note{text-align:center;font-size:10px}
+ .school-header{background:#fbf8eff5}
+ .school-nav{border-top:1px solid #e6dece}
+ .school-nav a{border-radius:8px}
+ .school-hero{min-height:600px;padding:38px 20px 260px;background-image:linear-gradient(150deg,#f5f0df,#e9efe5)}
+ .hero-content{width:100%}
+ .hero-content h1{font-size:clamp(43px,12vw,56px);max-width:440px}
+ .hero-intro{font-size:14px;max-width:390px}
+ .hero-picture{width:74%;height:260px;right:13%;bottom:-8px;box-shadow:0 0 0 7px #fff9e8}
+ .hero-caption{right:6%;bottom:12px}
+ .shortcut-strip{background:#fbf8ef}
+ .journey-section{padding-top:38px}
+ .school-path{border-radius:15px}
+ .subject-card{border-radius:13px}
+ .tutor-section{background:linear-gradient(145deg,#e9efe4,#f5edda)}
+ .promise-section{padding-top:38px}
+ .final-banner{padding:48px 18px}
+ .school-footer{background:#102e29}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
