@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 
 type Resource = { title: string; type: string; subject: string; level: string; detail: string; icon: string; tone: string; tag: string };
@@ -30,7 +31,7 @@ export default function Home() {
     <main>
       <div className="announcement"><span className="announcement-dot" /> A new world of learning, built for Zimbabwe <span className="announcement-link">Explore DARE Schools <span aria-hidden>↗</span></span></div>
       <header className="site-header">
-        <a className="brand" href="#" aria-label="DARE Schools home"><span className="brand-mark"><span>DARE</span><i>✳</i></span><span className="brand-copy"><b>DARE</b><small>SCHOOLS</small></span></a>
+        <a className="brand" href="#" aria-label="DARE Schools home"><Image src="/dare-schools-logo.svg" alt="DARE Schools" width={190} height={48} priority className="brand-logo" /></a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {["Discover", "Subjects", "Reading room", "For teachers"].map((n) => <button key={n} className={activeNav === n ? "nav-link active" : "nav-link"} onClick={() => { setActiveNav(n); if(n === "Subjects") document.getElementById("subjects")?.scrollIntoView({behavior:"smooth"}); }}>{n}</button>)}
         </nav>
@@ -76,7 +77,7 @@ export default function Home() {
       <section className="values-section" id="subjects"><div className="values-intro"><div className="section-kicker">MORE THAN A LIBRARY</div><h2>Knowledge should<br/>have <em>no boundaries.</em></h2><p>Built around the way Zimbabwean learners study, explore and grow — with access designed for real classrooms and real life.</p></div><div className="value-list"><div><span>✳</span><section><b>Made for our curriculum</b><p>Learning journeys organised around Zimbabwean school levels and subjects.</p></section><small>01</small></div><div><span>◉</span><section><b>Learning that travels</b><p>A mobile-first experience, with offline access planned for low-connectivity settings.</p></section><small>02</small></div><div><span>⌘</span><section><b>Every learner belongs</b><p>A welcoming space for different ages, abilities, languages and learning needs.</p></section><small>03</small></div><div><span>✎</span><section><b>Teachers are partners</b><p>Practical resources that support educators and enrich classroom learning.</p></section><small>04</small></div></div></section>
 
       <section className="closing-cta"><div className="closing-star">✳</div><div className="section-kicker">THE FUTURE IS YOURS TO DISCOVER</div><h2>Turn the next page.<br/><em>Open a new world.</em></h2><p>Start with a question. Leave with a thousand possibilities.</p><a href="#library" className="primary-cta">Discover DARE Schools <span>→</span></a><span className="closing-orbit orbit-a"/><span className="closing-orbit orbit-b"/></section>
-      <footer><a className="footer-brand" href="#"><span>DARE</span> SCHOOLS</a><span>AFRICAN KNOWLEDGE. OPEN FOR ALL.</span><span>© 2026 DARE Schools</span></footer>
+      <footer><a className="footer-brand" href="#" aria-label="DARE Schools home"><Image src="/dare-schools-logo-light.svg" alt="DARE Schools" width={190} height={48} className="footer-logo" /></a><span>AFRICAN KNOWLEDGE. OPEN FOR ALL.</span><span>© 2026 DARE Schools</span></footer>
     </main>
   );
 }
