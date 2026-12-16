@@ -4,108 +4,91 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-const resources = [
-  { name: "Mathematics", icon: "＋", color: "violet", description: "Numbers, patterns and problem solving" },
-  { name: "Sciences", icon: "⚗", color: "green", description: "Discover how the world works" },
-  { name: "English", icon: "▤", color: "orange", description: "Reading, writing and communication" },
-  { name: "Languages", icon: "文", color: "purple", description: "Shona, Ndebele and more" },
-  { name: "Humanities", icon: "♟", color: "gold", description: "People, history and society" },
-  { name: "Agriculture", icon: "♧", color: "leaf", description: "Farming and the environment" },
-  { name: "ICT", icon: "▣", color: "blue", description: "Digital skills and technology" },
-  { name: "Arts", icon: "✿", color: "orange", description: "Creative expression" },
-  { name: "Physical Education", icon: "↗", color: "purple", description: "Movement, health and sport" },
+const subjects = [
+  { name: "Mathematics", icon: "🔢", tone: "sun", description: "Numbers, puzzles and patterns" },
+  { name: "Science", icon: "🧪", tone: "mint", description: "Explore how things work" },
+  { name: "English", icon: "📚", tone: "sky", description: "Read, write and tell stories" },
+  { name: "Shona", icon: "🗣️", tone: "peach", description: "Mutauro wedu, nyaya dzedu" },
+  { name: "Ndebele", icon: "💬", tone: "lilac", description: "Learn and share language" },
+  { name: "Heritage & History", icon: "🌍", tone: "mint", description: "Discover Zimbabwe and Africa" },
+  { name: "Agriculture", icon: "🌱", tone: "leaf", description: "Grow ideas and healthy crops" },
+  { name: "ICT", icon: "💻", tone: "sky", description: "Create with technology" },
+  { name: "Creative Arts", icon: "🎨", tone: "peach", description: "Make, imagine and express" },
 ];
-const quickLinks = [
-  { label: "Textbooks", icon: "▤", href: "#library" },
-  { label: "Past Papers", icon: "▧", href: "#past-papers" },
-  { label: "Videos", icon: "▷", href: "#videos" },
-  { label: "Experiments", icon: "⚗", href: "#experiments" },
-  { label: "Notes", icon: "▱", href: "#notes" },
-  { label: "AI Tutor", icon: "✳", href: "#ai-tutor" },
-  { label: "Offline Access", icon: "↓", href: "#offline" },
+const shortcuts = [
+  { label: "Story books", icon: "📖", href: "#library", tone: "peach" },
+  { label: "Textbooks", icon: "📚", href: "#library", tone: "sky" },
+  { label: "Past papers", icon: "✏️", href: "#library", tone: "sun" },
+  { label: "Fun activities", icon: "🧩", href: "#activities", tone: "lilac" },
+  { label: "Ask a tutor", icon: "🤖", href: "#tutor", tone: "mint" },
 ];
-
 export default function Home() {
   const [search, setSearch] = useState("");
-  const [activeSubject, setActiveSubject] = useState("All Subjects");
-  const filtered = useMemo(() => resources.filter((item) => (activeSubject === "All Subjects" || item.name === activeSubject) && (item.name + item.description).toLowerCase().includes(search.toLowerCase())), [activeSubject, search]);
-
+  const [activeSubject, setActiveSubject] = useState("All");
+  const filtered = useMemo(() => subjects.filter((s) => (activeSubject === "All" || s.name === activeSubject) && (s.name + " " + s.description).toLowerCase().includes(search.toLowerCase())), [activeSubject, search]);
   return (
     <main className="school-site" id="top">
+      <div className="top-note"><span>☀️</span> A happy place to learn, discover and grow <span className="note-right">Made for Zimbabwe 🇿🇼</span></div>
       <header className="school-header">
         <a className="school-brand" href="#top" aria-label="DARE Schools home">
-          <Image src="/dare-schools-logo-light.svg" alt="DARE Schools" width={218} height={55} priority />
-          <span className="brand-divider" />
-          <span className="brand-description">Digital Academic<br/>Repository &amp; Education<br/><b>Schools Edition</b></span>
+          <Image src="/dare-schools-logo-light.svg" alt="DARE Schools" width={205} height={52} priority />
+          <span className="brand-description">Your learning adventure!</span>
         </a>
         <nav className="school-nav" aria-label="Main navigation">
-          <Link className="nav-current" href="/">⌂ <span>Home</span></Link>
-          <a href="#primary">♧ <span>Primary</span></a>
-          <a href="#secondary">▰ <span>High School</span></a>
-          <a href="#library">▤ <span>Library</span></a>
-          <a href="#past-papers">▧ <span>Past Papers</span></a>
-          <a href="#ai-tutor">✳ <span>AI Tutor</span></a>
-          <a href="#teachers">♙ <span>For Teachers</span></a>
+          <Link className="nav-current" href="/">🏠 <span>Home</span></Link>
+          <a href="#primary">🌈 <span>Primary</span></a>
+          <a href="#secondary">🎓 <span>High School</span></a>
+          <a href="#library">📚 <span>Library</span></a>
+          <a href="#tutor">🤖 <span>AI Buddy</span></a>
         </nav>
-        <div className="header-tools"><a className="header-search" href="#library" aria-label="Search library">⌕</a><a className="header-signin" href="#signin">♙ &nbsp;Sign in</a></div>
+        <div className="header-tools"><a className="header-search" href="#library" aria-label="Find learning resources">🔎</a><a className="header-signin" href="#signin">Let's learn! <span>→</span></a></div>
       </header>
 
       <section className="school-hero">
-        <div className="hero-image" role="img" aria-label="Zimbabwean school learners studying together in a library" />
-        <div className="hero-shade" />
+        <div className="hero-art" aria-hidden="true"><span className="hero-sun">☀️</span><span className="hero-book">📚</span><span className="hero-pencil">✏️</span><span className="hero-star">⭐</span></div>
         <div className="hero-content">
-          <div className="hero-brand-lockup">
-            <Image src="/dare-schools-logo-light.svg" alt="DARE Schools — Digital Academic Repository and Education, Schools Edition" width={620} height={156} priority />
-          </div>
-          <p className="hero-tagline">Learn <i>•</i> Read <i>•</i> Practise <i>•</i> Prepare <i>•</i> Achieve</p>
-          <form className="hero-search" onSubmit={(e) => { e.preventDefault(); document.getElementById("library")?.scrollIntoView({ behavior: "smooth" }); }}>
-            <span>⌕</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search textbooks, notes, past papers, and more..." aria-label="Search textbooks, notes and past papers"/><button type="submit">Search</button>
-          </form>
+          <span className="hero-kicker"><span>✨</span> BIG IDEAS START HERE</span>
+          <h1>Hello, <em>curious minds!</em></h1>
+          <p className="hero-intro">A bright world of books, stories and discoveries — made for every learner in Zimbabwe.</p>
+          <div className="hero-actions"><a className="hero-primary" href="#library">Explore the library <span>→</span></a><a className="hero-secondary" href="#journey">See your learning journey ↓</a></div>
+          <div className="hero-friends"><span>👧🏽</span><span>👦🏾</span><span>🧒🏿</span><p><b>Every learner belongs here!</b><small>Learn at your own pace. Keep being curious.</small></p></div>
         </div>
-        <div className="hero-stamp"><span>✦</span><b>YOUR FUTURE<br/>STARTS HERE</b></div>
+        <div className="hero-picture" role="img" aria-label="Happy school learners reading and learning together" />
+        <div className="hero-caption">🌟 Little steps. Brilliant discoveries.</div>
       </section>
 
-      <nav className="quick-links" aria-label="Learning resources">
-        {quickLinks.map((item) => <a key={item.label} href={item.href}><span>{item.icon}</span>{item.label}</a>)}
-      </nav>
+      <section className="shortcut-strip" aria-label="Quick learning links">
+        {shortcuts.map((item) => <a key={item.label} href={item.href} className={"shortcut "+item.tone}><span>{item.icon}</span><b>{item.label}</b><i>→</i></a>)}
+      </section>
 
-      <section className="school-paths" aria-label="Choose your school level">
-        <article className="school-path primary-path" id="primary">
-          <div className="path-photo primary-photo" role="img" aria-label="Primary school children reading a book together" />
-          <div className="path-copy"><span className="path-kicker">START YOUR JOURNEY</span><h2>DARE Primary</h2><h3>Grade 1 – 7</h3><p>Textbooks, reading books, exercises, stories and teacher resources.</p><a href="#library">Enter Primary <b>→</b></a></div>
-          <span className="path-icon">▤</span>
-        </article>
-        <article className="school-path secondary-path" id="secondary">
-          <div className="path-photo secondary-photo" role="img" aria-label="High school learners working together on a laptop" />
-          <div className="path-copy"><span className="path-kicker">TAKE THE NEXT STEP</span><h2>DARE High School</h2><h3>Form 1 – 6</h3><p>ZIMSEC-aligned textbooks, notes, past papers, model answers and AI tutoring.</p><a href="#library">Enter High School <b>→</b></a></div>
-          <span className="path-icon">◆</span>
-        </article>
+      <section className="journey-section" id="journey">
+        <div className="section-heading"><span className="eyebrow">PICK YOUR PATH</span><h2>Where are you on your <em>learning journey?</em></h2><p>There is a special place for every stage. Choose yours and let's get started!</p></div>
+        <div className="school-paths">
+          <article className="school-path primary-path" id="primary">
+            <div className="path-emoji">🦋</div><div className="path-copy"><span className="path-kicker">FOR OUR LITTLE EXPLORERS</span><h3>DARE Primary</h3><p>Stories, colourful lessons, activities and fun ways to practise.</p><div className="grade-pills"><span>Grade 1</span><span>Grade 2</span><span>Grade 3</span><span>Grade 4</span><span>Grade 5</span><span>Grade 6</span><span>Grade 7</span></div><a href="#library">Let's explore <b>→</b></a></div>
+          </article>
+          <article className="school-path secondary-path" id="secondary">
+            <div className="path-emoji">🚀</div><div className="path-copy"><span className="path-kicker">FOR OUR BIG THINKERS</span><h3>DARE High School</h3><p>Study guides, revision notes, exam practice and tools to reach your goals.</p><div className="grade-pills"><span>Form 1</span><span>Form 2</span><span>Form 3</span><span>Form 4</span><span>Form 5</span><span>Form 6</span></div><a href="#library">Start learning <b>→</b></a></div>
+          </article>
+        </div>
       </section>
 
       <section className="subject-section" id="library">
-        <div className="subject-heading"><span className="gold-bar"/><div><span className="subject-eyebrow">LEARN SOMETHING NEW EVERY DAY</span><h2>Explore Learning Resources</h2></div><span className="subject-count">ZIMBABWEAN CURRICULUM <b>✳</b></span></div>
-        <div className="subject-filter">
-          <button className={activeSubject === "All Subjects" ? "selected" : ""} onClick={() => setActiveSubject("All Subjects")}>All Subjects</button>
-          {resources.map((r) => <button key={r.name} className={activeSubject === r.name ? "selected" : ""} onClick={() => setActiveSubject(r.name)}>{r.name}</button>)}
-        </div>
-        <div className="subject-grid">
-          {filtered.map((r) => <button className="subject-card" key={r.name} onClick={() => setActiveSubject(r.name)}><span className={"subject-symbol "+r.color}>{r.icon}</span><b>{r.name}</b><small>{r.description}</small></button>)}
-          {filtered.length === 0 && <p className="no-subjects">No subjects match that search. Try another keyword.</p>}
-        </div>
+        <div className="section-heading subject-title"><span className="eyebrow">FIND SOMETHING FANTASTIC</span><h2>What would you like to <em>learn today?</em></h2><p>Pick a subject or search for a topic. Your next discovery is waiting!</p></div>
+        <form className="hero-search" onSubmit={(e) => { e.preventDefault(); document.getElementById("subject-grid")?.scrollIntoView({ behavior: "smooth" }); }}>
+          <span>🔎</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search for a subject or topic..." aria-label="Search for a subject or topic"/><button type="submit">Find it!</button>
+        </form>
+        <div className="subject-filter"><button className={activeSubject === "All" ? "selected" : ""} onClick={() => setActiveSubject("All")}>🌟 All subjects</button>{subjects.map((s) => <button key={s.name} className={activeSubject === s.name ? "selected" : ""} onClick={() => setActiveSubject(s.name)}>{s.icon} {s.name}</button>)}</div>
+        <div className="subject-grid" id="subject-grid">{filtered.map((s) => <button className={"subject-card "+s.tone} key={s.name} onClick={() => setActiveSubject(s.name)}><span className="subject-symbol">{s.icon}</span><b>{s.name}</b><small>{s.description}</small><i>Explore →</i></button>)}{filtered.length === 0 && <p className="no-subjects">We couldn't find that yet. Try another word! 💛</p>}</div>
       </section>
 
-      <section className="school-promise" id="teachers">
-        <div><span className="promise-kicker">A LIBRARY BUILT FOR OUR LEARNERS</span><h2>Local learning.<br/><em>Unlimited possibility.</em></h2><p>One welcoming place for learners and teachers to find trusted resources, build confidence and keep discovering.</p></div>
-        <div className="promise-points"><p><b>01</b><span><strong>Curriculum-aware</strong><small>Organised for Zimbabwean primary and secondary school levels.</small></span></p><p><b>02</b><span><strong>Made for every screen</strong><small>Designed for phones, tablets, laptops and classroom displays.</small></span></p><p><b>03</b><span><strong>Learning with support</strong><small>Reading, revision and guided study in one growing library.</small></span></p></div>
-      </section>
+      <section className="tutor-section" id="tutor"><div className="tutor-mascot">🤖</div><div><span className="eyebrow">NEVER STOP ASKING WHY</span><h2>Meet your learning <em>buddy!</em></h2><p>Have a question? Need a tricky idea explained? A friendly AI study buddy is part of our learning adventure.</p><a href="#signin">Meet the AI buddy <b>→</b></a><small>Ask questions, practise and learn step by step.</small></div><div className="tutor-stars">✨ 💡 ⭐</div></section>
 
-      <footer className="school-footer">
-        <div className="footer-identity"><Image src="/dare-schools-logo-light.svg" alt="DARE Schools" width={220} height={56}/><span>Digital Academic Repository &amp; Education<br/><b>Schools Edition</b></span></div>
-        <div className="footer-links"><b>QUICK LINKS</b><a href="#primary">Primary</a><a href="#secondary">High School</a><a href="#library">Library</a><a href="#past-papers">Past Papers</a><a href="#ai-tutor">AI Tutor</a><a href="#teachers">For Teachers</a></div>
-        <div className="footer-about"><b>ABOUT DARE SCHOOLS</b><p>A Zimbabwean digital learning library for primary and secondary schools, providing quality educational resources for learners and teachers.</p></div>
-        <div className="footer-social"><b>FOLLOW DARE SCHOOLS</b><div><a href="#youtube" aria-label="YouTube">▶</a><a href="#facebook" aria-label="Facebook">f</a><a href="#x" aria-label="X">𝕏</a><a href="#whatsapp" aria-label="WhatsApp">◉</a></div></div>
-        <div className="footer-bottom"><span>© 2026 DARE Schools</span><span>AFRICAN KNOWLEDGE. OPEN FOR ALL.</span><span>Made for Zimbabwe. Open to Africa.</span></div>
-      </footer>
+      <section className="promise-section" id="activities"><div className="section-heading"><span className="eyebrow">LEARNING SHOULD FEEL GOOD</span><h2>Big dreams grow from <em>little discoveries.</em></h2><p>DARE Schools brings Zimbabwean learners and teachers together with resources that make learning easier to enjoy.</p></div><div className="promise-grid"><article><span>🇿🇼</span><b>Made for Zimbabwe</b><p>Learning journeys shaped around our school levels and subjects.</p></article><article><span>💛</span><b>A place for everyone</b><p>Welcoming, clear and easy to use on phones, tablets and computers.</p></article><article><span>🌱</span><b>Grow every day</b><p>Read, practise, ask questions and celebrate your progress.</p></article></div></section>
+
+      <section className="final-banner"><span>🌟 THE NEXT GREAT DISCOVERY IS YOURS</span><h2>Turn a page.<br/><em>Find your wonder.</em></h2><p>One question can open a whole new world.</p><a href="#library">Discover DARE Schools <b>→</b></a></section>
+
+      <footer className="school-footer"><div className="footer-identity"><Image src="/dare-schools-logo-light.svg" alt="DARE Schools" width={205} height={52}/><span>A happy place to learn, discover and grow.<br/><b>Made for Zimbabwe. Open to all.</b></span></div><div className="footer-links"><b>LET'S EXPLORE</b><a href="#primary">Primary</a><a href="#secondary">High School</a><a href="#library">Learning Library</a><a href="#tutor">AI Buddy</a></div><div className="footer-about"><b>OUR PROMISE</b><p>Every child deserves a welcoming place to read, learn, ask questions and imagine a bright future.</p></div><div className="footer-bottom"><span>© 2026 DARE Schools</span><span>LEARN • PLAY • DISCOVER • GROW</span></div></footer>
     </main>
   );
 }
