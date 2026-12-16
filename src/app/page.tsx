@@ -30,9 +30,9 @@ export default function Home() {
   const filtered = useMemo(() => resources.filter((item) => (activeSubject === "All Subjects" || item.name === activeSubject) && (item.name + item.description).toLowerCase().includes(search.toLowerCase())), [activeSubject, search]);
 
   return (
-    <main className="school-site">
+    <main className="school-site" id="top">
       <header className="school-header">
-        <a className="school-brand" href="/" aria-label="DARE Schools home">
+        <a className="school-brand" href="#top" aria-label="DARE Schools home">
           <Image src="/dare-schools-logo-light.svg" alt="DARE Schools" width={218} height={55} priority />
           <span className="brand-divider" />
           <span className="brand-description">Digital Academic<br/>Repository &amp; Education<br/><b>Schools Edition</b></span>
