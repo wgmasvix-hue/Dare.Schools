@@ -39,7 +39,7 @@ export default function Home() {
           <a href="#primary">🌈 <span>Primary</span></a>
           <a href="#secondary">🎓 <span>High School</span></a>
           <a href="#library">📚 <span>Library</span></a>
-          <a href="#tutor">🤖 <span>AI Buddy</span></a>
+          <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">🤖 <span>Bernice AI Tutor</span></a>
         </nav>
         <div className="header-tools"><a className="header-search" href="#library" aria-label="Find learning resources">🔎</a><a className="header-signin" href="#signin">Let's learn! <span>→</span></a></div>
       </header>
@@ -50,7 +50,7 @@ export default function Home() {
           <span className="hero-kicker"><span>✨</span> BIG IDEAS START HERE</span>
           <h1>Hello, <em>curious minds!</em></h1>
           <p className="hero-intro">A bright world of books, stories and discoveries — made for every learner in Zimbabwe.</p>
-          <div className="hero-actions"><a className="hero-primary" href="#library">Explore the library <span>→</span></a><a className="hero-secondary" href="#journey">See your learning journey ↓</a></div>
+          <div className="hero-actions"><a className="hero-primary" href="#library">Explore the library <span>→</span></a><a className="hero-secondary" href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Meet Bernice, your AI tutor 🤖</a></div>
           <div className="hero-friends"><span>👧🏽</span><span>👦🏾</span><span>🧒🏿</span><p><b>Every learner belongs here!</b><small>Learn at your own pace. Keep being curious.</small></p></div>
         </div>
         <div className="hero-picture" role="img" aria-label="Happy school learners reading and learning together" />
@@ -82,13 +82,13 @@ export default function Home() {
         <div className="subject-grid" id="subject-grid">{filtered.map((s) => <button className={"subject-card "+s.tone} key={s.name} onClick={() => setActiveSubject(s.name)}><span className="subject-symbol">{s.icon}</span><b>{s.name}</b><small>{s.description}</small><i>Explore →</i></button>)}{filtered.length === 0 && <p className="no-subjects">We couldn't find that yet. Try another word! 💛</p>}</div>
       </section>
 
-      <section className="tutor-section" id="tutor"><div className="tutor-mascot">🤖</div><div><span className="eyebrow">NEVER STOP ASKING WHY</span><h2>Meet your learning <em>buddy!</em></h2><p>Have a question? Need a tricky idea explained? A friendly AI study buddy is part of our learning adventure.</p><a href="#signin">Meet the AI buddy <b>→</b></a><small>Ask questions, practise and learn step by step.</small></div><div className="tutor-stars">✨ 💡 ⭐</div></section>
+      <section className="tutor-section" id="tutor"><div className="tutor-mascot">🤖</div><div><span className="eyebrow">YOUR FRIENDLY AI LEARNING COMPANION</span><h2>Meet <em>Bernice!</em></h2><p>Bernice is the DARE Schools AI tutor. Ask questions, get step-by-step explanations, practise school topics and build confidence as you learn.</p><a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Start learning with Bernice <b>→</b></a><small>Bernice opens in her own dedicated learning space.</small></div><div className="tutor-stars">✨ 💡 ⭐</div></section>
 
       <section className="promise-section" id="activities"><div className="section-heading"><span className="eyebrow">LEARNING SHOULD FEEL GOOD</span><h2>Big dreams grow from <em>little discoveries.</em></h2><p>DARE Schools brings Zimbabwean learners and teachers together with resources that make learning easier to enjoy.</p></div><div className="promise-grid"><article><span>🇿🇼</span><b>Made for Zimbabwe</b><p>Learning journeys shaped around our school levels and subjects.</p></article><article><span>💛</span><b>A place for everyone</b><p>Welcoming, clear and easy to use on phones, tablets and computers.</p></article><article><span>🌱</span><b>Grow every day</b><p>Read, practise, ask questions and celebrate your progress.</p></article></div></section>
 
       <section className="final-banner"><span>🌟 THE NEXT GREAT DISCOVERY IS YOURS</span><h2>Turn a page.<br/><em>Find your wonder.</em></h2><p>One question can open a whole new world.</p><a href="#library">Discover DARE Schools <b>→</b></a></section>
 
-      <footer className="school-footer"><div className="footer-identity"><Image src="/dare-schools-logo-light.svg" alt="DARE Schools" width={205} height={52}/><span>A happy place to learn, discover and grow.<br/><b>Made for Zimbabwe. Open to all.</b></span></div><div className="footer-links"><b>LET'S EXPLORE</b><a href="#primary">Primary</a><a href="#secondary">High School</a><a href="#library">Learning Library</a><a href="#tutor">AI Buddy</a></div><div className="footer-about"><b>OUR PROMISE</b><p>Every child deserves a welcoming place to read, learn, ask questions and imagine a bright future.</p></div><div className="footer-bottom"><span>© 2026 DARE Schools</span><span>LEARN • PLAY • DISCOVER • GROW</span></div></footer>
+      <footer className="school-footer"><div className="footer-identity"><Image src="/dare-schools-logo-light.svg" alt="DARE Schools" width={205} height={52}/><span>A happy place to learn, discover and grow.<br/><b>Made for Zimbabwe. Open to all.</b></span></div><div className="footer-links"><b>LET'S EXPLORE</b><a href="#primary">Primary</a><a href="#secondary">High School</a><a href="#library">Learning Library</a><a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Bernice AI Tutor</a></div><div className="footer-about"><b>OUR PROMISE</b><p>Every child deserves a welcoming place to read, learn, ask questions and imagine a bright future.</p></div><div className="footer-bottom"><span>© 2026 DARE Schools</span><span>LEARN • PLAY • DISCOVER • GROW</span></div></footer>
     </main>
   );
 }
