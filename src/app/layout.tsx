@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   description: "A Zimbabwe-focused digital learning library for primary and secondary schools. Discover books, notes, revision resources and guided learning.",
   applicationName: "DARE Schools",
   manifest: "/manifest.webmanifest",
-  themeColor: "#102b27",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
