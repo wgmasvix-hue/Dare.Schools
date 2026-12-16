@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 const resources = [
@@ -38,7 +39,7 @@ export default function Home() {
           <span className="brand-description">Digital Academic<br/>Repository &amp; Education<br/><b>Schools Edition</b></span>
         </a>
         <nav className="school-nav" aria-label="Main navigation">
-          <a className="nav-current" href="/">⌂ <span>Home</span></a>
+          <Link className="nav-current" href="/">⌂ <span>Home</span></Link>
           <a href="#primary">♧ <span>Primary</span></a>
           <a href="#secondary">▰ <span>High School</span></a>
           <a href="#library">▤ <span>Library</span></a>
