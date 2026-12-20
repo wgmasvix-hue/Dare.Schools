@@ -37,3 +37,15 @@ Only publish resources that are openly licensed, public domain, institutionally 
 ## Status
 
 Initial product foundation and discovery experience. Authentication, live resource ingestion, AI tutoring, school management and production data services are not yet connected.
+
+## Central book storage
+
+DARE Schools reads its school bookshelf from the authoritative DARE Digital Library (DSpace). Books are uploaded once to DSpace; DARE Schools searches the live repository through a server-side Next.js route and links learners to the DSpace item record. It does not copy repository PDFs into the Vercel deployment or create a second book store.
+
+- Public repository: `https://library.dare.co.zw`
+- REST API: `https://library.dare.co.zw/server/api`
+- School bookshelf: `/library`
+- Server-side configuration: `DARE_DSPACE_API_URL` (defaults to the production DARE API)
+- Staff submissions: use the DSpace librarian workspace at `https://library.dare.co.zw/workspace`
+
+The repository controls item permissions, file access, embargoes and rights. Only upload books that are openly licensed, public domain, institutionally authorised, or otherwise properly licensed. The school-level and subject filters currently search the indexed DSpace text; consistent curriculum filtering requires librarians to add and maintain grade/form and subject metadata on each relevant DSpace record.
