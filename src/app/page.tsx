@@ -16,9 +16,9 @@ const subjects = [
   { name: "Creative Arts", icon: "🎨", tone: "peach", description: "Make, imagine and express" },
 ];
 const shortcuts = [
-  { label: "Story books", icon: "📖", href: "#library", tone: "peach" },
-  { label: "Textbooks", icon: "📚", href: "#library", tone: "sky" },
-  { label: "Past papers", icon: "✏️", href: "#library", tone: "sun" },
+  { label: "Story books", icon: "📖", href: "/library", tone: "peach" },
+  { label: "Textbooks", icon: "📚", href: "/library", tone: "sky" },
+  { label: "Past papers", icon: "✏️", href: "/library", tone: "sun" },
   { label: "Fun activities", icon: "🧩", href: "#activities", tone: "lilac" },
   { label: "Meet Bernice", icon: "🤖", href: "#tutor", tone: "mint" },
 ];
@@ -38,10 +38,10 @@ export default function Home() {
           <Link className="nav-current" href="/">🏠 <span>Home</span></Link>
           <a href="#primary">🌈 <span>Primary</span></a>
           <a href="#secondary">🎓 <span>High School</span></a>
-          <a href="#library">📚 <span>Library</span></a><a href="#syllabus">🧭 <span>Syllabus</span></a>
+          <Link href="/library">📚 <span>Library</span></Link><a href="#syllabus">🧭 <span>Syllabus</span></a>
           <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">🌟 <span>Bernice for Learners</span></a>
         </nav>
-        <div className="header-tools"><a className="header-search" href="#library" aria-label="Find learning resources">🔎</a><a className="header-signin" href="#journey">Choose your class <span>→</span></a></div>
+        <div className="header-tools"><Link className="header-search" href="/library" aria-label="Find learning resources">🔎</Link><a className="header-signin" href="#journey">Choose your class <span>→</span></a></div>
       </header>
 
       <section className="school-hero">
@@ -50,7 +50,7 @@ export default function Home() {
           <span className="hero-kicker"><span>✨</span> BIG IDEAS START HERE</span>
           <h1>Hello, <em>curious minds!</em></h1>
           <p className="hero-intro">A bright world of books, stories and discoveries — made for every learner in Zimbabwe.</p>
-          <div className="hero-actions"><a className="hero-primary" href="#library">Explore the library <span>→</span></a><a className="hero-secondary" href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Meet Bernice, your friendly learning buddy 🌟</a></div>
+          <div className="hero-actions"><Link className="hero-primary" href="/library">Explore the library <span>→</span></Link><a className="hero-secondary" href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Meet Bernice, your friendly learning buddy 🌟</a></div>
           <div className="hero-friends"><span>👧🏽</span><span>👦🏾</span><span>🧒🏿</span><p><b>Every learner belongs here!</b><small>Learn at your own pace. Keep being curious.</small></p></div>
         </div>
         <div className="hero-picture" role="img" aria-label="Happy school learners reading and learning together" />
