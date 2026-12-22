@@ -61,8 +61,17 @@ export default function SchoolLibraryPage() {
   }
 
   useEffect(() => {
-    void searchResources(0);
-    // Initial catalogue load only; subsequent searches are user-triggered.
+    const params = new URLSearchParams(window.location.search);
+    const initialQuery = params.get("q") ?? "";
+    const requestedLevel = params.get("level") ?? "All levels";
+    const requestedSubject = params.get("subject") ?? "All subjects";
+    const initialLevel = levels.includes(requestedLevel) ? requestedLevel : "All levels";
+    const initialSubject = subjects.includes(requestedSubject) ? requestedSubject : "All subjects";
+    setQuery(initialQuery);
+    setLevel(initialLevel);
+    setSubject(initialSubject);
+    void searchResources(0, { query: initialQuery, level: initialLevel, subject: initialSubject });
+    // Read deep-link filters once when the page opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
