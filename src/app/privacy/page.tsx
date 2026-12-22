@@ -12,15 +12,15 @@ export default function PrivacyPolicy() {
       <p className="legal-eyebrow">PRIVACY & TRUST</p>
       <h1>Privacy Policy</h1>
       <p><b>Effective date:</b> 22 December 2026</p>
-      <p>DARE Schools is a Zimbabwe-focused learning and resource-discovery service for learners, families, teachers and schools. We aim to collect only information needed to operate the service and protect learners' privacy.</p>
+      <p>DARE Schools is a Zimbabwe-focused learning and resource-discovery service for learners, families, teachers and schools. We aim to collect only information needed to operate the service and protect learners&apos; privacy.</p>
       <h2>Information handled by the service</h2>
       <ul>
         <li><b>Search requests:</b> when you search the DARE bookshelf, the search terms and filters are sent to the DARE Digital Library service to retrieve catalogue records.</li>
         <li><b>Technical information:</b> our hosting and security providers may process standard request information such as IP address, browser type, device information and diagnostic logs to deliver and protect the service.</li>
-        <li><b>External services:</b> when you open Bernice AI Tutor or the DARE Digital Library, those services process your interaction under their own privacy terms. Do not submit a child's full name, home address, phone number, school ID, password or other sensitive personal information in a learning prompt.</li>
+        <li><b>External services:</b> when you open Bernice AI Tutor or the DARE Digital Library, those services process your interaction under their own privacy terms. Do not submit a child&apos;s full name, home address, phone number, school ID, password or other sensitive personal information in a learning prompt.</li>
       </ul>
       <h2>Children and families</h2>
-      <p>DARE Schools is designed for school-age learners. Parents, guardians and teachers should guide younger learners' use. We do not ask learners to publish personal contact details or precise location. The service must not be used to contact strangers or share private information.</p>
+      <p>DARE Schools is designed for school-age learners. Parents, guardians and teachers should guide younger learners&apos; use. We do not ask learners to publish personal contact details or precise location. The service must not be used to contact strangers or share private information.</p>
       <h2>How information is used</h2>
       <p>Information is used to provide search results, maintain service reliability, prevent abuse, diagnose technical problems and improve learning access. We do not sell personal information. We do not use advertising trackers in this website experience.</p>
       <h2>Storage, sharing and retention</h2>
