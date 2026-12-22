@@ -38,10 +38,10 @@ export default function Home() {
           <Link className="nav-current" href="/">🏠 <span>Home</span></Link>
           <a href="#primary">🌈 <span>Primary</span></a>
           <a href="#secondary">🎓 <span>High School</span></a>
-          <Link href="/library">📚 <span>Library</span></Link><a href="#syllabus">🧭 <span>Syllabus</span></a>
+          <Link href="/library">📚 <span>Library</span></Link><Link href="/learn">🎒 <span>Learning hub</span></Link><Link href="/classes">🧑‍🏫 <span>Online classes</span></Link><Link href="/teacher">✏️ <span>Teach on DARE</span></Link><a href="#syllabus">🧭 <span>Syllabus</span></a>
           <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">🌟 <span>Bernice for Learners</span></a>
         </nav>
-        <div className="header-tools"><Link className="header-search" href="/library" aria-label="Find learning resources">🔎</Link><a className="header-signin" href="#journey">Choose your class <span>→</span></a></div>
+        <div className="header-tools"><Link className="header-search" href="/library" aria-label="Find learning resources">🔎</Link><Link className="header-signin" href="/auth">Sign in <span>→</span></Link></div>
       </header>
 
       <section className="school-hero">
