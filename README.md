@@ -9,7 +9,7 @@ An independent, mobile-first digital learning library for Zimbabwean primary and
 - Curriculum-organised discovery for Zimbabwean learners and teachers
 - Free books and audiobooks now; past papers, textbooks and notes once the school has the rights to share them
 - Teacher and school workspaces (incremental delivery)
-- AI study support through a secure server-side provider integration (never expose API keys in the browser)
+- No AI tutor for now: Bernice is only for people aged 18 and over, so never link to it from this site
 - Offline-friendly progressive web app foundations
 
 ## Stack
@@ -44,6 +44,19 @@ The teacher and learner experience is implemented behind a Supabase backend:
 - `/lessons` — public catalogue of published teacher-created lessons.
 - `/learn` — learner hub to discover verified teachers and upcoming live classes.
 - `/classes` — online learning entry page.
+
+### Before opening accounts
+
+Accounts, teacher lessons and live classes let adults and children meet, so they stay closed until `NEXT_PUBLIC_CHILD_SAFETY_CHECKED` is `yes`. Connecting the database alone does not open them. These protections are **not built yet**:
+
+- Ask a parent or guardian for consent before keeping any information about a child under 18, as Zimbabwe's Cyber and Data Protection Act requires. Get legal advice on registering with POTRAZ and appointing a data protection officer.
+- Check every teacher's identity, qualifications, references and police clearance, not only what they type in the application.
+- Review each lesson and class before children see it. An approved teacher can currently publish alone, and can change a lesson afterwards.
+- Hide a suspended teacher's lessons and classes. They currently stay visible.
+- Stop unknown adults joining children's classes. Anyone who signs up counts as a learner and can get a meeting link at once.
+- Check meeting links in the database. Only the web page checks them now.
+- Agree class rules: a second adult or a recording, no private messages, and a waiting room.
+- Name a trained person who reads safety reports every day, and publish how to reach them.
 
 ### Supabase setup required before accounts become operational
 
@@ -86,6 +99,13 @@ The `cambridge` shelf links to each subject's official past-paper page. Never co
    - `from`: `Form 1`, `Form 3` or `Form 5`. Leave it out if the book suits primary learners.
    - Optional: `note` (what an adult should know first), `listen` (audiobook link) and `listenMinutes`.
 4. Run `npm test`. It names any entry with a missing detail or file.
+
+## Child safety
+
+- `/safety`: help for children (Childline Zimbabwe, 116), advice, and what this site does. A reporting contact still has to be added there and on `/privacy`.
+- The first link to another website in each visit shows a short safety reminder (`leaving-notice.tsx`).
+- `next.config.ts` stops browsers loading anything from other websites, so adverts, trackers and outside pictures do not work here.
+- `tests/safety.test.mjs` fails if someone links to Bernice or adds a book from a website that has not been approved.
 
 ## Learning core
 

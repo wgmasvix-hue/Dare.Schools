@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
+import LeavingNotice from "./components/leaving-notice";
 import PwaRegister from "./components/pwa-register";
 import SiteFooter from "./components/site-footer";
 import SiteHeader from "./components/site-header";
@@ -39,7 +40,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-ZW" className={`${body.variable} ${display.variable}`}>
-      <body><SiteHeader /><div id="content">{children}</div><SiteFooter /><PwaRegister /></body>
+      <body><SiteHeader /><div id="content">{children}</div><SiteFooter /><LeavingNotice /><PwaRegister /></body>
     </html>
   );
 }

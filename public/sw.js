@@ -1,8 +1,8 @@
-const CACHE_NAME = "dare-schools-v4";
+const CACHE_NAME = "dare-schools-v5";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/icon.svg", "/dare-schools-logo.svg"];
 // These pages keep their data on the device, so they are useful without a connection.
-const OFFLINE_PAGES = ["/bookshelf", "/exams", "/library"];
+const OFFLINE_PAGES = ["/bookshelf", "/exams", "/library", "/safety"];
 
 async function precachePage(cache, path) {
   const response = await fetch(path);

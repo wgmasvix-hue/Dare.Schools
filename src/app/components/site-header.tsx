@@ -11,6 +11,7 @@ const PAGES = [
   { href: "/exams", label: "Exam prep", icon: "🎯" },
   { href: "/bookshelf", label: "My books", icon: "⭐" },
   ...(accountsEnabled ? [{ href: "/classes", label: "Classes", icon: "🧑‍🏫" }] : []),
+  { href: "/safety", label: "Stay safe", icon: "🛟" },
 ];
 
 export default function SiteHeader() {
@@ -27,7 +28,6 @@ export default function SiteHeader() {
               <span aria-hidden="true">{page.icon}</span>{page.label}
             </Link>
           ))}
-          <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🦉</span>Bernice</a>
         </nav>
         {accountsEnabled && <Link className="button site-signin" href="/auth">Sign in</Link>}
       </header>
