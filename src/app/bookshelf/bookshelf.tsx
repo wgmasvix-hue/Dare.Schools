@@ -8,7 +8,6 @@ export default function Bookshelf() {
   const { books } = useSavedBooks();
   return (
     <main className="school-library-page">
-      <header className="library-topbar"><Link href="/library" className="library-back">← Library</Link><nav aria-label="Learning"><Link href="/exams">Exam prep</Link></nav></header>
       <section className="library-results">
         <div className="library-results-heading"><div><h1>My bookshelf</h1><p>Saved on this device only. You need internet to open a book, but this list works offline.</p></div></div>
         {books.length > 0

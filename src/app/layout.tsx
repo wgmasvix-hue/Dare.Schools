@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { Baloo_2, Nunito } from "next/font/google";
 import PwaRegister from "./components/pwa-register";
+import SiteFooter from "./components/site-footer";
+import SiteHeader from "./components/site-header";
 import "./globals.css";
+
+const body = Nunito({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Baloo_2({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   title: {
@@ -24,12 +30,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#173b63",
+  themeColor: "#173b35",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-ZW"><body>{children}<PwaRegister /></body></html>;
+  return (
+    <html lang="en-ZW" className={`${body.variable} ${display.variable}`}>
+      <body><SiteHeader /><div id="content">{children}</div><SiteFooter /><PwaRegister /></body>
+    </html>
+  );
 }

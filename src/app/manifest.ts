@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     display_override: ["standalone", "minimal-ui"],
     orientation: "any",
-    background_color: "#fffdf7",
-    theme_color: "#173b63",
+    background_color: "#fbf8ef",
+    theme_color: "#173b35",
     categories: ["education", "books", "reference"],
     icons: [
       { src: "/icons/dare-192.svg", sizes: "192x192", type: "image/svg+xml", purpose: "any" },
