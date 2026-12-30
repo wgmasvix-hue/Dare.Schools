@@ -13,11 +13,14 @@ export default function PwaRegister() {
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
+      const register = () => {
         navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {
           // The website remains usable when service-worker registration is unavailable.
         });
-      });
+      };
+      // The page may already have finished loading by the time this effect runs.
+      if (document.readyState === "complete") register();
+      else window.addEventListener("load", register, { once: true });
     }
 
     const onPrompt = (event: Event) => {

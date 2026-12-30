@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { libraryHref } from "@/lib/catalogue";
 
 const subjects = [
   { name: "Mathematics", icon: "🔢", tone: "sun", description: "Numbers, puzzles and patterns" },
@@ -16,13 +18,14 @@ const subjects = [
   { name: "Creative Arts", icon: "🎨", tone: "peach", description: "Make, imagine and express" },
 ];
 const shortcuts = [
-  { label: "Story books", icon: "📖", href: "/library", tone: "peach" },
-  { label: "Textbooks", icon: "📚", href: "/library", tone: "sky" },
-  { label: "Past papers", icon: "✏️", href: "/library", tone: "sun" },
-  { label: "Fun activities", icon: "🧩", href: "#activities", tone: "lilac" },
+  { label: "Story books", icon: "📖", href: "/library?type=story-books", tone: "peach" },
+  { label: "Textbooks", icon: "📚", href: "/library?type=textbooks", tone: "sky" },
+  { label: "Past papers", icon: "✏️", href: "/library?type=past-papers", tone: "sun" },
+  { label: "O-Level exam prep", icon: "🎯", href: "/exams", tone: "lilac" },
   { label: "Meet Bernice", icon: "🤖", href: "#tutor", tone: "mint" },
 ];
 export default function Home() {
+  const router = useRouter();
   const [search, setSearch] = useState("");
   const [activeSubject, setActiveSubject] = useState("All");
   const filtered = useMemo(() => subjects.filter((s) => (activeSubject === "All" || s.name === activeSubject) && (s.name + " " + s.description).toLowerCase().includes(search.toLowerCase())), [activeSubject, search]);
@@ -38,7 +41,7 @@ export default function Home() {
           <Link className="nav-current" href="/">🏠 <span>Home</span></Link>
           <a href="#primary">🌈 <span>Primary</span></a>
           <a href="#secondary">🎓 <span>High School</span></a>
-          <Link href="/library">📚 <span>Library</span></Link><Link href="/learn">🎒 <span>Learning hub</span></Link><Link href="/lessons">📝 <span>Teacher lessons</span></Link><Link href="/classes">🧑‍🏫 <span>Online classes</span></Link><Link href="/teacher">✏️ <span>Teach on DARE</span></Link><a href="#syllabus">🧭 <span>Syllabus</span></a>
+          <Link href="/library">📚 <span>Library</span></Link><Link href="/exams">🎯 <span>Exam prep</span></Link><Link href="/bookshelf">⭐ <span>My bookshelf</span></Link><Link href="/learn">🎒 <span>Learning hub</span></Link><Link href="/lessons">📝 <span>Teacher lessons</span></Link><Link href="/classes">🧑‍🏫 <span>Online classes</span></Link><Link href="/teacher">✏️ <span>Teach on DARE</span></Link><a href="#syllabus">🧭 <span>Syllabus</span></a>
           <a href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">🌟 <span>Bernice for Learners</span></a>
         </nav>
         <div className="header-tools"><Link className="header-search" href="/library" aria-label="Find learning resources">🔎</Link><Link className="header-signin" href="/auth">Sign in <span>→</span></Link></div>
@@ -58,28 +61,28 @@ export default function Home() {
       </section>
 
       <section className="shortcut-strip" aria-label="Quick learning links">
-        {shortcuts.map((item) => <a key={item.label} href={item.href} className={"shortcut "+item.tone}><span>{item.icon}</span><b>{item.label}</b><i>→</i></a>)}
+        {shortcuts.map((item) => <Link key={item.label} href={item.href} className={"shortcut "+item.tone}><span>{item.icon}</span><b>{item.label}</b><i>→</i></Link>)}
       </section>
 
       <section className="journey-section" id="journey">
-        <div className="section-heading"><span className="eyebrow">PICK YOUR PATH</span><h2>Where are you on your <em>learning journey?</em></h2><p>Choose your exact grade or form. Bernice will open with your school level already selected!</p></div>
+        <div className="section-heading"><span className="eyebrow">PICK YOUR PATH</span><h2>Where are you on your <em>learning journey?</em></h2><p>Choose your exact grade or form. The library will open with books for your level.</p></div>
         <div className="school-paths">
           <article className="school-path primary-path" id="primary">
-            <div className="path-emoji">🦋</div><div className="path-copy"><span className="path-kicker">FOR OUR LITTLE EXPLORERS</span><h3>DARE Primary</h3><p>Stories, colourful lessons, activities and fun ways to practise.</p><div className="grade-pills"><a href="/library?level=Grade%201" aria-label="Start learning as Grade 1">Grade 1</a><a href="/library?level=Grade%202" aria-label="Start learning as Grade 2">Grade 2</a><a href="/library?level=Grade%203" aria-label="Start learning as Grade 3">Grade 3</a><a href="/library?level=Grade%204" aria-label="Start learning as Grade 4">Grade 4</a><a href="/library?level=Grade%205" aria-label="Start learning as Grade 5">Grade 5</a><a href="/library?level=Grade%206" aria-label="Start learning as Grade 6">Grade 6</a><a href="/library?level=Grade%207" aria-label="Start learning as Grade 7">Grade 7</a></div><a href="#library">Let&apos;s explore <b>→</b></a></div>
+            <div className="path-emoji">🦋</div><div className="path-copy"><span className="path-kicker">FOR OUR LITTLE EXPLORERS</span><h3>DARE Primary</h3><p>Stories, colourful lessons, activities and fun ways to practise.</p><div className="grade-pills"><Link href="/library?level=Grade%201" aria-label="Find books for Grade 1">Grade 1</Link><Link href="/library?level=Grade%202" aria-label="Find books for Grade 2">Grade 2</Link><Link href="/library?level=Grade%203" aria-label="Find books for Grade 3">Grade 3</Link><Link href="/library?level=Grade%204" aria-label="Find books for Grade 4">Grade 4</Link><Link href="/library?level=Grade%205" aria-label="Find books for Grade 5">Grade 5</Link><Link href="/library?level=Grade%206" aria-label="Find books for Grade 6">Grade 6</Link><Link href="/library?level=Grade%207" aria-label="Find books for Grade 7">Grade 7</Link></div><Link href="/library">Let&apos;s explore <b>→</b></Link></div>
           </article>
           <article className="school-path secondary-path" id="secondary">
-            <div className="path-emoji">🚀</div><div className="path-copy"><span className="path-kicker">FOR OUR BIG THINKERS</span><h3>DARE High School</h3><p>Study guides, revision notes, exam practice and tools to reach your goals.</p><div className="grade-pills"><a href="/library?level=Form%201" aria-label="Start learning as Form 1">Form 1</a><a href="/library?level=Form%202" aria-label="Start learning as Form 2">Form 2</a><a href="/library?level=Form%203" aria-label="Start learning as Form 3">Form 3</a><a href="/library?level=Form%204" aria-label="Start learning as Form 4">Form 4</a><a href="/library?level=Form%205" aria-label="Start learning as Form 5">Form 5</a><a href="/library?level=Form%206" aria-label="Start learning as Form 6">Form 6</a></div><a href="#library">Start learning <b>→</b></a></div>
+            <div className="path-emoji">🚀</div><div className="path-copy"><span className="path-kicker">FOR OUR BIG THINKERS</span><h3>DARE High School</h3><p>Study guides, revision notes, exam practice and tools to reach your goals.</p><div className="grade-pills"><Link href="/library?level=Form%201" aria-label="Find books for Form 1">Form 1</Link><Link href="/library?level=Form%202" aria-label="Find books for Form 2">Form 2</Link><Link href="/library?level=Form%203" aria-label="Find books for Form 3">Form 3</Link><Link href="/library?level=Form%204" aria-label="Find books for Form 4">Form 4</Link><Link href="/library?level=Form%205" aria-label="Find books for Form 5">Form 5</Link><Link href="/library?level=Form%206" aria-label="Find books for Form 6">Form 6</Link></div><Link href="/exams">Prepare for O-Level <b>→</b></Link></div>
           </article>
         </div>
       </section>
 
       <section className="subject-section" id="library">
         <div className="section-heading subject-title"><span className="eyebrow">FIND SOMETHING FANTASTIC</span><h2>What would you like to <em>learn today?</em></h2><p>Pick a subject or search for a topic. Your next discovery is waiting!</p></div>
-        <form className="hero-search" onSubmit={(e) => { e.preventDefault(); document.getElementById("subject-grid")?.scrollIntoView({ behavior: "smooth" }); }}>
+        <form className="hero-search" onSubmit={(e) => { e.preventDefault(); router.push(libraryHref({ query: search })); }}>
           <span>🔎</span><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search for a subject or topic..." aria-label="Search for a subject or topic"/><button type="submit">Find it!</button>
         </form>
         <div className="subject-filter"><button className={activeSubject === "All" ? "selected" : ""} onClick={() => setActiveSubject("All")}>🌟 All subjects</button>{subjects.map((s) => <button key={s.name} className={activeSubject === s.name ? "selected" : ""} onClick={() => setActiveSubject(s.name)}>{s.icon} {s.name}</button>)}</div>
-        <div className="subject-grid" id="subject-grid">{filtered.map((s) => <Link className={"subject-card "+s.tone} key={s.name} href={`/library?subject=${encodeURIComponent(s.name)}`}><span className="subject-symbol">{s.icon}</span><b>{s.name}</b><small>{s.description}</small><i>Explore books →</i></Link>)}{filtered.length === 0 && <p className="no-subjects">We couldn&apos;t find that yet. Try another word! 💛</p>}</div>
+        <div className="subject-grid" id="subject-grid">{filtered.map((s) => <Link className={"subject-card "+s.tone} key={s.name} href={`/library?subject=${encodeURIComponent(s.name)}`}><span className="subject-symbol">{s.icon}</span><b>{s.name}</b><small>{s.description}</small><i>Explore books →</i></Link>)}{filtered.length === 0 && <p className="no-subjects">Press “Find it!” to search the whole library for that. 💛</p>}</div>
       </section>
 
       <section className="syllabus-section" id="syllabus">

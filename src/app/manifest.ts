@@ -18,7 +18,8 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["education", "books", "reference"],
     icons: [
       { src: "/icons/dare-192.svg", sizes: "192x192", type: "image/svg+xml", purpose: "any" },
-      { src: "/icons/dare-512.svg", sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      { src: "/icons/dare-512.svg", sizes: "512x512", type: "image/svg+xml", purpose: "any" },
+      { src: "/icons/dare-512.svg", sizes: "512x512", type: "image/svg+xml", purpose: "maskable" }
     ],
     shortcuts: [
       { name: "School bookshelf", short_name: "Bookshelf", url: "/library", icons: [{ src: "/icons/dare-192.svg", sizes: "192x192", type: "image/svg+xml" }] },

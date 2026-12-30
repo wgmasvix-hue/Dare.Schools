@@ -72,4 +72,14 @@ DARE Schools reads its school bookshelf from the authoritative DARE Digital Libr
 - Server-side configuration: `DARE_DSPACE_API_URL` (defaults to the production DARE API)
 - Staff submissions: use the DSpace librarian workspace at `https://library.dare.co.zw/workspace`
 
-The repository controls item permissions, file access, embargoes and rights. Only upload books that are openly licensed, public domain, institutionally authorised, or otherwise properly licensed. The school-level and subject filters currently search the indexed DSpace text; consistent curriculum filtering requires librarians to add and maintain grade/form and subject metadata on each relevant DSpace record.
+The repository controls item permissions, file access, embargoes and rights. Only upload books that are openly licensed, public domain, institutionally authorised, or otherwise properly licensed. The school-level, subject and resource-type filters search the indexed DSpace text using the terms in `src/lib/catalogue.ts`; consistent curriculum filtering requires librarians to add and maintain grade/form and subject metadata on each relevant DSpace record.
+
+The search API must be reachable by servers. If `library.dare.co.zw` sits behind a bot check, allow `/server/api` through it, otherwise every search returns a 502.
+
+## Learning core
+
+- `/library`: search by words, resource type, grade or form, and subject. Filters live in the URL, so links can be shared.
+- `/bookshelf`: books saved on the learner's device. The list works offline; opening a book still needs a connection.
+- `/exams`: O-Level topic checklists for Mathematics, Combined Science and English, with progress kept on the device. The topics are a general guide and need review by a teacher against the ZIMSEC syllabus.
+
+Run the catalogue tests with `npm test` (Node 22.18 or later).
