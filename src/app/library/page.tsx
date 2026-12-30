@@ -4,7 +4,7 @@ import LibrarySearch from "./library-search";
 
 export const metadata: Metadata = {
   title: "Library",
-  description: "Find textbooks, past papers, study guides and story books for Grade 1 to Form 6.",
+  description: "Free story books, African folktales, plays, life stories and audiobooks for school learners.",
   alternates: { canonical: "/library" },
 };
 

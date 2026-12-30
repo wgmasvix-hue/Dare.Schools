@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import BookCard from "../components/book-card";
+import { BOOKS } from "@/lib/books";
 import { useSavedBooks } from "@/lib/device-store";
 
 export default function Bookshelf() {
-  const { books } = useSavedBooks();
+  const { savedIds } = useSavedBooks();
+  const books = savedIds.flatMap((id) => BOOKS.find((book) => book.id === id) ?? []);
   return (
     <main className="school-library-page">
       <section className="library-results">

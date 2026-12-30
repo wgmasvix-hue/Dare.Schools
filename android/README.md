@@ -32,4 +32,4 @@ Do not commit private signing keys or upload keystores to this repository. The c
 
 ## Release gate
 
-Do not submit to Google Play until the website deployment is stable, DSpace discovery and item access are tested, child-safety reporting is staffed, privacy disclosures are accurate, and the signed Android bundle passes internal testing.
+Do not submit to Google Play until the website deployment is stable, the book list and its links are tested, child-safety reporting is staffed, privacy disclosures are accurate, and the signed Android bundle passes internal testing.
