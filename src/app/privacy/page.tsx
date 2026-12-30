@@ -1,13 +1,10 @@
-import Link from "next/link";
-
 export const metadata = {
-  title: "Privacy Policy | DARE Schools",
+  title: "Privacy Policy",
   description: "How DARE Schools handles learner, teacher and visitor information.",
 };
 
 export default function PrivacyPolicy() {
   return <main className="legal-page">
-    <Link href="/" className="legal-back">← DARE Schools</Link>
     <article>
       <p className="legal-eyebrow">PRIVACY & TRUST</p>
       <h1>Privacy Policy</h1>

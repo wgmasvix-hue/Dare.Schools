@@ -8,14 +8,12 @@ import {
   ALL_LEVELS, ALL_SUBJECTS, LEVELS, RESOURCE_KINDS, SUBJECTS,
   findKind, findLevel, findSubject, libraryHref, type Resource,
 } from "@/lib/catalogue";
-import { useSavedBooks } from "@/lib/device-store";
 
 type Outcome = { key: string; results: Resource[]; total: number; totalPages: number; error: string };
 
 export default function LibrarySearch() {
   const router = useRouter();
   const params = useSearchParams();
-  const { books } = useSavedBooks();
 
   // The address bar is the single source of truth, so Back, refresh and shared links all work.
   const query = params.get("q") ?? "";
@@ -68,13 +66,9 @@ export default function LibrarySearch() {
 
   return (
     <main className="school-library-page">
-      <header className="library-topbar">
-        <Link href="/" className="library-back">← Home</Link>
-        <nav aria-label="Learning"><Link href="/exams">Exam prep</Link><Link href="/bookshelf">My bookshelf{books.length > 0 && ` (${books.length})`}</Link></nav>
-      </header>
-      <section className="library-hero library-hero-compact">
-        <h1>Find your next <em>book.</em></h1>
-        <form className="library-search" onSubmit={submit} role="search" key={query}>
+      <section className="library-hero">
+        <h1>Library</h1>
+        <form className="search-box" onSubmit={submit} role="search" key={query}>
           <label className="sr-only" htmlFor="library-query">Search books and resources</label>
           <input id="library-query" name="q" type="search" maxLength={160} defaultValue={query} placeholder="Title, author or topic…" />
           <button type="submit">Search</button>
@@ -123,9 +117,8 @@ export default function LibrarySearch() {
 
       <section className="library-stewardship">
         <div><h2>Teachers and librarians</h2><p>Add books once in the central DARE repository. Include the grade or form, subject and type (for example “past paper”) so learners can find them here.</p></div>
-        <a href="https://library.dare.co.zw/workspace" target="_blank" rel="noopener noreferrer">Add a book ↗</a>
+        <a className="button button-quiet" href="https://library.dare.co.zw/workspace" target="_blank" rel="noopener noreferrer">Add a book ↗</a>
       </section>
-      <footer className="school-library-footer"><span>Books kept by the DARE Digital Library</span><a href="https://library.dare.co.zw/terms" target="_blank" rel="noopener noreferrer">Responsible use and copyright</a></footer>
     </main>
   );
 }

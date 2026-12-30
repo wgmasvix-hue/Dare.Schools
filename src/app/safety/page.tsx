@@ -1,13 +1,10 @@
-import Link from "next/link";
-
 export const metadata = {
-  title: "Child Safety Standards | DARE Schools",
+  title: "Child Safety Standards",
   description: "Child safety and reporting standards for DARE Schools.",
 };
 
 export default function ChildSafety() {
   return <main className="legal-page">
-    <Link href="/" className="legal-back">← DARE Schools</Link>
     <article>
       <p className="legal-eyebrow">SAFE LEARNING</p>
       <h1>Child Safety Standards</h1>
