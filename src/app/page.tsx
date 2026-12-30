@@ -1,21 +1,13 @@
 import Link from "next/link";
-import { LEVELS, libraryHref } from "@/lib/catalogue";
-
-const SUBJECTS = [
-  { name: "Mathematics", icon: "🔢" }, { name: "Science", icon: "🧪" }, { name: "English", icon: "📚" },
-  { name: "Shona", icon: "🗣️" }, { name: "Ndebele", icon: "💬" }, { name: "Heritage & History", icon: "🌍" },
-  { name: "Agriculture", icon: "🌱" }, { name: "ICT", icon: "💻" }, { name: "Creative Arts", icon: "🎨" },
-];
+import { BOOKS } from "@/lib/books";
+import { libraryHref, openShelves } from "@/lib/catalogue";
 
 const SHORTCUTS = [
-  { label: "Past papers", hint: "Practise for exams", icon: "✏️", href: libraryHref({ kind: "past-papers" }) },
-  { label: "Textbooks", hint: "For every level", icon: "📘", href: libraryHref({ kind: "textbooks" }) },
-  { label: "Story books", hint: "Read for fun", icon: "📖", href: libraryHref({ kind: "story-books" }) },
+  { label: "For primary school", hint: "Stories for younger readers", icon: "🦋", href: libraryHref({ primary: true }) },
+  { label: "Audiobooks", hint: "Listen to a whole book", icon: "🎧", href: libraryHref({ shelf: "audiobooks" }) },
+  { label: "African stories", hint: "Anansi and other tales", icon: "🦁", href: libraryHref({ shelf: "african-stories" }) },
   { label: "O-Level prep", hint: "Topic by topic", icon: "🎯", href: "/exams" },
 ];
-
-const primary = LEVELS.filter((level) => level.name.startsWith("Grade"));
-const secondary = LEVELS.filter((level) => level.name.startsWith("Form"));
 
 export default function Home() {
   return (
@@ -23,10 +15,10 @@ export default function Home() {
       <section className="home-hero">
         <div>
           <h1>Hello, <em>curious minds!</em></h1>
-          <p>Books, past papers and revision help for every learner in Zimbabwe.</p>
+          <p>Free books, audiobooks and O-Level revision for learners in Zimbabwe.</p>
           <form className="search-box" action="/library" role="search">
-            <label className="sr-only" htmlFor="home-query">Search books and topics</label>
-            <input id="home-query" name="q" type="search" maxLength={160} placeholder="What are you learning?" />
+            <label className="sr-only" htmlFor="home-query">Search books</label>
+            <input id="home-query" name="q" type="search" maxLength={160} placeholder="Find a book or author" />
             <button type="submit">Search</button>
           </form>
         </div>
@@ -40,21 +32,9 @@ export default function Home() {
       </nav>
 
       <section className="home-section">
-        <h2>Find books for your level</h2>
-        <div className="level-groups">
-          {[{ name: "Primary", icon: "🦋", levels: primary }, { name: "High school", icon: "🚀", levels: secondary }].map((group) => (
-            <div className="level-group" key={group.name}>
-              <h3><span aria-hidden="true">{group.icon}</span> {group.name}</h3>
-              <div className="chips">{group.levels.map((level) => <Link key={level.name} href={libraryHref({ level: level.name })}>{level.name}</Link>)}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-section">
-        <h2>Pick a subject</h2>
+        <h2>Pick a shelf</h2>
         <div className="subject-grid">
-          {SUBJECTS.map((subject) => <Link key={subject.name} href={libraryHref({ subject: subject.name })}><span aria-hidden="true">{subject.icon}</span>{subject.name}</Link>)}
+          {openShelves(BOOKS).map((shelf) => <Link key={shelf.slug} href={libraryHref({ shelf: shelf.slug })}><span aria-hidden="true">{shelf.icon}</span>{shelf.name}</Link>)}
         </div>
       </section>
 

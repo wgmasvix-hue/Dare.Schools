@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { Resource } from "./catalogue";
 
 // Small lists kept only on this device, so learners do not need an account.
 const EMPTY = "[]";
@@ -45,11 +44,11 @@ function useDeviceList<T>(key: string): [T[], (change: (items: T[]) => T[]) => v
 }
 
 export function useSavedBooks() {
-  const [books, update] = useDeviceList<Resource>("dare-schools:bookshelf");
+  const [items, update] = useDeviceList<{ id: string }>("dare-schools:bookshelf");
   return {
-    books,
-    isSaved: (id: string) => books.some((book) => book.id === id),
-    toggle: (book: Resource) => update((items) => items.some((item) => item.id === book.id) ? items.filter((item) => item.id !== book.id) : [book, ...items]),
+    savedIds: items.map((item) => item.id),
+    isSaved: (id: string) => items.some((item) => item.id === id),
+    toggle: (id: string) => update((list) => list.some((item) => item.id === id) ? list.filter((item) => item.id !== id) : [{ id }, ...list]),
   };
 }
 

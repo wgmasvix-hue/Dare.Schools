@@ -7,7 +7,7 @@ An independent, mobile-first digital learning library for Zimbabwean primary and
 - Primary: Grade 1–7
 - Secondary: Form 1–6
 - Curriculum-organised discovery for Zimbabwean learners and teachers
-- Books, notes, revision resources, past-paper catalogue, reading and science activities
+- Free books and audiobooks now; past papers, textbooks and notes once the school has the rights to share them
 - Teacher and school workspaces (incremental delivery)
 - AI study support through a secure server-side provider integration (never expose API keys in the browser)
 - Offline-friendly progressive web app foundations
@@ -62,24 +62,35 @@ The migrations enforce learner-default sign-up, verified-teacher publishing, and
 
 The frontend and database schema foundation are committed. Accounts, teacher applications, lessons, enrolments and online-class scheduling remain inactive until the Supabase project is provisioned, migrations are applied and Vercel environment variables are configured.
 
-## Central book storage
+## The book list
 
-DARE Schools reads its school bookshelf from the authoritative DARE Digital Library (DSpace). Books are uploaded once to DSpace; DARE Schools searches the live repository through a server-side Next.js route and links learners to the DSpace item record. It does not copy repository PDFs into the Vercel deployment or create a second book store.
+The library is one file, `src/data/books.json`. Search runs in the browser, so it needs no server and the list works offline. Opening a book needs a connection.
 
-- Public repository: `https://library.dare.co.zw`
-- REST API: `https://library.dare.co.zw/server/api`
-- School bookshelf: `/library`
-- Server-side configuration: `DARE_DSPACE_API_URL` (defaults to the production DARE API)
-- Staff submissions: use the DSpace librarian workspace at `https://library.dare.co.zw/workspace`
+The first books are free classics from Project Gutenberg and recordings from LibriVox, chosen from the DARE Digital Library's lists. Except for African Myths (audio only), Calculus Made Easy and Relativity, their texts were scanned for racist words and unsuitable content; some were left out and others carry a note. The suggested forms need review by a teacher.
 
-The repository controls item permissions, file access, embargoes and rights. Only upload books that are openly licensed, public domain, institutionally authorised, or otherwise properly licensed. The school-level, subject and resource-type filters search the indexed DSpace text using the terms in `src/lib/catalogue.ts`; consistent curriculum filtering requires librarians to add and maintain grade/form and subject metadata on each relevant DSpace record.
+### Cambridge past papers
 
-The search API must be reachable by servers. If `library.dare.co.zw` sits behind a bot check, allow `/server/api` through it, otherwise every search returns a 502.
+The `cambridge` shelf links to each subject's official past-paper page. Never copy Cambridge papers into this project: Cambridge [does not allow them on any other website](https://help.cambridgeinternational.org/hc/en-gb/articles/203544371-Can-I-reproduce-Cambridge-past-examination-papers-on-the-school-s-website-my-website). Syllabus codes change, so check the links each year.
+
+### Add a book, past paper or notes
+
+1. Make sure you have the right to share it. ZIMSEC papers and most textbooks need permission from their owner.
+2. If you have the file, put it in `public/materials/`, for example `public/materials/form-2-algebra.pdf`. If it is on another website, use its `https://` address.
+3. Add one entry to `src/data/books.json`:
+
+   ```json
+   {"id":"form-2-algebra","title":"Form 2 algebra notes","authors":"T. Moyo","year":2027,"shelf":"notes","about":"Worked examples on simple equations.","from":"Form 1","read":"/materials/form-2-algebra.pdf"}
+   ```
+
+   - `shelf`: `past-papers`, `textbooks`, `notes`, `african-stories`, `stories`, `plays-poems`, `real-lives`, `learn` or `cambridge`. An empty shelf stays hidden and appears with its first book.
+   - `from`: `Form 1`, `Form 3` or `Form 5`. Leave it out if the book suits primary learners.
+   - Optional: `note` (what an adult should know first), `listen` (audiobook link) and `listenMinutes`.
+4. Run `npm test`. It names any entry with a missing detail or file.
 
 ## Learning core
 
-- `/library`: search by words, resource type, grade or form, and subject. Filters live in the URL, so links can be shared.
+- `/library`: search by words, shelf, and books for primary school. Filters live in the URL, so links can be shared.
 - `/bookshelf`: books saved on the learner's device. The list works offline; opening a book still needs a connection.
 - `/exams`: O-Level topic checklists for Mathematics, Combined Science and English, with progress kept on the device. The topics are a general guide and need review by a teacher against the ZIMSEC syllabus.
 
-Run the catalogue tests with `npm test` (Node 22.18 or later).
+Run the book list tests with `npm test` (Node 22.18 or later).

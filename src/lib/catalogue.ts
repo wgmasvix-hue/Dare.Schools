@@ -1,142 +1,79 @@
-// School catalogue vocabulary and DSpace search helpers. Kept free of framework code so it can be tested directly.
+// The school book list and its search. Kept free of framework code so it can be tested directly.
+// Books live in src/data/books.json. The README explains how to add one.
 
-export const ALL_LEVELS = "All levels";
-export const ALL_SUBJECTS = "All subjects";
+export type Book = {
+  id: string;
+  title: string;
+  authors: string;
+  year?: number;
+  shelf: string;
+  about: string;
+  /** Best from this form. Leave out for books that suit primary learners too. */
+  from?: "Form 1" | "Form 3" | "Form 5";
+  /** What a parent or teacher should know first. */
+  note?: string;
+  read?: string;
+  listen?: string;
+  listenMinutes?: number;
+};
 
-type Option = { name: string; terms: string[] };
+export type Shelf = { slug: string; name: string; icon: string; intro?: string };
 
-const oLevel = ["O Level", "Ordinary Level"];
-const aLevel = ["A Level", "Advanced Level"];
-
-export const LEVELS: Option[] = [
-  ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ name: `Grade ${n}`, terms: [`Grade ${n}`] })),
-  { name: "Form 1", terms: ["Form 1"] },
-  { name: "Form 2", terms: ["Form 2"] },
-  { name: "Form 3", terms: ["Form 3", ...oLevel] },
-  { name: "Form 4", terms: ["Form 4", ...oLevel] },
-  { name: "Form 5", terms: ["Form 5", ...aLevel] },
-  { name: "Form 6", terms: ["Form 6", ...aLevel] },
+/** A shelf appears on the site only when at least one book is on it. */
+export const SHELVES: Shelf[] = [
+  { slug: "past-papers", name: "Past papers", icon: "✏️" },
+  { slug: "textbooks", name: "Textbooks", icon: "📘" },
+  { slug: "notes", name: "Teachers’ notes", icon: "📝" },
+  { slug: "african-stories", name: "African stories", icon: "🦁" },
+  { slug: "stories", name: "Novels and adventures", icon: "📖" },
+  { slug: "plays-poems", name: "Plays and poems", icon: "🎭" },
+  { slug: "real-lives", name: "Real lives", icon: "🌍" },
+  { slug: "learn", name: "Science, maths and writing", icon: "🧪" },
+  {
+    slug: "cambridge", name: "Cambridge past papers", icon: "🎓",
+    intro: "For learners taking Cambridge exams, which are different from ZIMSEC. Papers open on Cambridge’s own website. Check your syllabus code with your teacher.",
+  },
 ];
+export const AUDIOBOOKS: Shelf = { slug: "audiobooks", name: "Audiobooks", icon: "🎧" };
 
-export const SUBJECTS: Option[] = [
-  { name: "Mathematics", terms: ["Mathematics", "Maths"] },
-  { name: "Science", terms: ["Science", "Physics", "Chemistry", "Biology"] },
-  { name: "Combined Science", terms: ["Combined Science", "Integrated Science"] },
-  { name: "Physics", terms: ["Physics"] },
-  { name: "Chemistry", terms: ["Chemistry"] },
-  { name: "Biology", terms: ["Biology"] },
-  { name: "English", terms: ["English"] },
-  { name: "Shona", terms: ["Shona", "ChiShona"] },
-  { name: "Ndebele", terms: ["Ndebele", "IsiNdebele"] },
-  { name: "Heritage & History", terms: ["Heritage Studies", "Heritage", "History"] },
-  { name: "Geography", terms: ["Geography"] },
-  { name: "Agriculture", terms: ["Agriculture"] },
-  { name: "ICT", terms: ["ICT", "Computer Science", "Information Technology"] },
-  { name: "Creative Arts", terms: ["Creative Arts", "Visual Arts", "Music", "Drama"] },
-  { name: "Business & Accounting", terms: ["Business Studies", "Accounting", "Commerce"] },
-];
-
-export type ResourceKind = Option & { slug: string; icon: string };
-export const RESOURCE_KINDS: ResourceKind[] = [
-  { slug: "textbooks", name: "Textbooks", icon: "📚", terms: ["textbook", "text book", "learner's book"] },
-  { slug: "past-papers", name: "Past papers", icon: "✏️", terms: ["past paper", "past exam", "question paper", "examination paper", "marking scheme"] },
-  { slug: "study-guides", name: "Study guides", icon: "🧭", terms: ["study guide", "revision", "notes"] },
-  { slug: "story-books", name: "Story books", icon: "📖", terms: ["story", "stories", "storybook", "novel", "folktale"] },
-];
-
-// Older links used these names before the subjects were combined.
-const SUBJECT_ALIASES: Record<string, string> = { "Heritage Studies": "Heritage & History", History: "Heritage & History" };
-
-export function findLevel(name: string | null | undefined): string {
-  return LEVELS.find((item) => item.name === name)?.name ?? "";
-}
-export function findSubject(name: string | null | undefined): string {
-  const resolved = SUBJECT_ALIASES[name ?? ""] ?? name;
-  return SUBJECTS.find((item) => item.name === resolved)?.name ?? "";
-}
-export function findKind(slug: string | null | undefined): string {
-  return RESOURCE_KINDS.find((item) => item.slug === slug)?.slug ?? "";
+/** The shelves that have something on them, with audiobooks last. */
+export function openShelves(books: Book[]): Shelf[] {
+  const open = SHELVES.filter((shelf) => books.some((book) => book.shelf === shelf.slug));
+  return books.some((book) => book.listen) ? [...open, AUDIOBOOKS] : open;
 }
 
-export type SearchFilters = { query?: string; level?: string; subject?: string; kind?: string };
+export type Filters = { query?: string; shelf?: string; primary?: boolean };
 
-export function libraryHref(filters: SearchFilters, page = 0): string {
+export function libraryHref({ query, shelf, primary }: Filters): string {
   const params = new URLSearchParams();
-  if (filters.query?.trim()) params.set("q", filters.query.trim());
-  if (filters.level) params.set("level", filters.level);
-  if (filters.subject) params.set("subject", filters.subject);
-  if (filters.kind) params.set("type", filters.kind);
-  if (page > 0) params.set("page", String(page + 1));
+  if (query?.trim()) params.set("q", query.trim());
+  if (shelf) params.set("type", shelf);
+  if (primary) params.set("primary", "1");
   const search = params.toString();
   return search ? `/library?${search}` : "/library";
 }
 
-/** Remove Solr syntax: characters such as "(" make DSpace reject the whole search with a 422. */
-export function cleanWords(input: string): string {
-  return input
-    .replace(/[^\p{L}\p{M}\p{N}'’\s]/gu, " ")
-    .replace(/\b(AND|OR|NOT)\b/g, (word) => word.toLowerCase())
-    .replace(/\s+/g, " ")
-    .trim();
+/** Lower case, without accents or punctuation, so "bronte" finds "Brontë". */
+export function searchWords(text: string): string[] {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").replace(/['’]/g, "").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 }
 
-const anyOf = (terms: string[]) => `(${terms.map((term) => `"${term}"`).join(" OR ")})`;
-
-export function buildDSpaceQuery(filters: SearchFilters): string {
-  const parts: string[] = [];
-  const words = cleanWords(filters.query ?? "");
-  if (words) parts.push(`(${words})`);
-  const subject = SUBJECTS.find((item) => item.name === filters.subject);
-  const level = LEVELS.find((item) => item.name === filters.level);
-  const kind = RESOURCE_KINDS.find((item) => item.slug === filters.kind);
-  for (const option of [subject, level, kind]) if (option) parts.push(anyOf(option.terms));
-  return parts.length ? parts.join(" AND ") : "*";
-}
-
-export type Resource = {
-  id: string;
-  title: string;
-  authors: string;
-  date: string;
-  subjects: string;
-  description: string;
-  recordUrl: string;
-};
-
-type MetadataValue = { value?: string };
-type DSpaceItem = { uuid?: string; name?: string; metadata?: Record<string, MetadataValue[] | undefined> };
-type SearchObject = { indexableObject?: DSpaceItem; _embedded?: { indexableObject?: DSpaceItem } };
-type PageInfo = { totalElements?: number; totalPages?: number };
-type SearchPayload = {
-  page?: PageInfo;
-  _embedded?: { searchResult?: { page?: PageInfo; _embedded?: { objects?: SearchObject[] } } };
-};
-
-const LIBRARY_SITE = "https://library.dare.co.zw";
-
-function metadata(item: DSpaceItem, key: string): string {
-  return (item.metadata?.[key] ?? []).map((entry) => entry.value).filter(Boolean).join("; ");
-}
-
-/** DSpace 7+ nests both the items and the paging totals inside `_embedded.searchResult`. */
-export function parseDSpaceResults(payload: SearchPayload): { results: Resource[]; total: number; totalPages: number } {
-  const searchResult = payload?._embedded?.searchResult;
-  if (!searchResult) throw new Error("Unexpected response from the DSpace search API.");
-  const results = (searchResult._embedded?.objects ?? []).flatMap((entry) => {
-    const item = entry._embedded?.indexableObject ?? entry.indexableObject;
-    if (!item) return [];
-    const title = metadata(item, "dc.title") || item.name || "Untitled resource";
-    const handle = metadata(item, "dc.identifier.uri").split("; ").find((uri) => /^https?:\/\//.test(uri)) ?? "";
-    return [{
-      id: item.uuid || handle || title,
-      title,
-      authors: metadata(item, "dc.contributor.author") || metadata(item, "dc.creator"),
-      date: metadata(item, "dc.date.issued"),
-      subjects: metadata(item, "dc.subject"),
-      description: metadata(item, "dc.description.abstract") || metadata(item, "dc.description"),
-      recordUrl: item.uuid ? `${LIBRARY_SITE}/items/${encodeURIComponent(item.uuid)}` : handle || LIBRARY_SITE,
-    }];
+/** Every word must appear at the start of a word in the book's details. Title matches come first. */
+export function findBooks(books: Book[], { query = "", shelf = "", primary = false }: Filters): Book[] {
+  const wanted = searchWords(query);
+  const found = (words: string[], text: string[]) => words.every((word) => text.some((other) => other.startsWith(word)));
+  const matches = books.filter((book) => {
+    if (primary && book.from) return false;
+    if (shelf === AUDIOBOOKS.slug ? !book.listen : shelf && book.shelf !== shelf) return false;
+    const shelfName = SHELVES.find((item) => item.slug === book.shelf)?.name ?? "";
+    return found(wanted, searchWords(`${book.title} ${book.authors} ${book.about} ${shelfName}`));
   });
-  const page = searchResult.page ?? payload.page;
-  return { results, total: page?.totalElements ?? results.length, totalPages: Math.max(1, page?.totalPages ?? 1) };
+  if (!wanted.length) return matches;
+  const inTitle = (book: Book) => found(wanted, searchWords(book.title));
+  return [...matches.filter(inTitle), ...matches.filter((book) => !inTitle(book))];
+}
+
+export function listeningTime(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  return hours ? `${hours} h ${minutes % 60} min` : `${minutes} min`;
 }

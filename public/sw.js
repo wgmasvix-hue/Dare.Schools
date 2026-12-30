@@ -1,4 +1,4 @@
-const CACHE_NAME = "dare-schools-v3";
+const CACHE_NAME = "dare-schools-v4";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/icon.svg", "/dare-schools-logo.svg"];
 // These pages keep their data on the device, so they are useful without a connection.
