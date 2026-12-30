@@ -22,8 +22,7 @@ export default function manifest(): MetadataRoute.Manifest {
       { src: "/icons/dare-512.svg", sizes: "512x512", type: "image/svg+xml", purpose: "maskable" }
     ],
     shortcuts: [
-      { name: "School bookshelf", short_name: "Bookshelf", url: "/library", icons: [{ src: "/icons/dare-192.svg", sizes: "192x192", type: "image/svg+xml" }] },
-      { name: "Meet Bernice", short_name: "Bernice", url: "https://bernice.dare.co.zw", icons: [{ src: "/icons/dare-192.svg", sizes: "192x192", type: "image/svg+xml" }] }
+      { name: "School bookshelf", short_name: "Bookshelf", url: "/library", icons: [{ src: "/icons/dare-192.svg", sizes: "192x192", type: "image/svg+xml" }] }
     ]
   };
 }

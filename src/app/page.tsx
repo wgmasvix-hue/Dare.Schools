@@ -22,7 +22,7 @@ export default function Home() {
             <button type="submit">Search</button>
           </form>
         </div>
-        <div className="home-hero-picture" aria-hidden="true" />
+        <div className="home-hero-picture" aria-hidden="true"><span>🦁</span><span>📖</span><span>🌍</span></div>
       </section>
 
       <nav className="home-shortcuts" aria-label="Popular">
@@ -40,11 +40,14 @@ export default function Home() {
 
       <section className="home-section home-help">
         <article>
-          <span aria-hidden="true">🦉</span>
+          <span aria-hidden="true">🛟</span>
           <div>
-            <h2>Stuck? Ask Bernice</h2>
-            <p>Bernice is an AI tutor who explains ideas in simple steps, from Grade 1 to Form 6. She can make mistakes, so check with your teacher too.</p>
-            <a className="button" href="https://bernice.dare.co.zw" target="_blank" rel="noopener noreferrer">Ask Bernice ↗</a>
+            <h2>Worried or unsafe?</h2>
+            <p>Tell an adult you trust, or call Childline Zimbabwe on 116. It is free, day and night.</p>
+            <div className="button-row">
+              <a className="button" href="tel:116">Call 116</a>
+              <Link className="button button-quiet" href="/safety">How to stay safe</Link>
+            </div>
           </div>
         </article>
         <article>
