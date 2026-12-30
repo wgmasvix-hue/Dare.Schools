@@ -68,6 +68,10 @@ The library is one file, `src/data/books.json`. Search runs in the browser, so i
 
 The first books are free classics from Project Gutenberg and recordings from LibriVox, chosen from the DARE Digital Library's lists. Except for African Myths (audio only), Calculus Made Easy and Relativity, their texts were scanned for racist words and unsuitable content; some were left out and others carry a note. The suggested forms need review by a teacher.
 
+### Cambridge past papers
+
+The `cambridge` shelf links to each subject's official past-paper page. Never copy Cambridge papers into this project: Cambridge [does not allow them on any other website](https://help.cambridgeinternational.org/hc/en-gb/articles/203544371-Can-I-reproduce-Cambridge-past-examination-papers-on-the-school-s-website-my-website). Syllabus codes change, so check the links each year.
+
 ### Add a book, past paper or notes
 
 1. Make sure you have the right to share it. ZIMSEC papers and most textbooks need permission from their owner.
@@ -78,7 +82,7 @@ The first books are free classics from Project Gutenberg and recordings from Lib
    {"id":"form-2-algebra","title":"Form 2 algebra notes","authors":"T. Moyo","year":2027,"shelf":"notes","about":"Worked examples on simple equations.","from":"Form 1","read":"/materials/form-2-algebra.pdf"}
    ```
 
-   - `shelf`: `past-papers`, `textbooks`, `notes`, `african-stories`, `stories`, `plays-poems`, `real-lives` or `learn`. An empty shelf stays hidden and appears with its first book.
+   - `shelf`: `past-papers`, `textbooks`, `notes`, `african-stories`, `stories`, `plays-poems`, `real-lives`, `learn` or `cambridge`. An empty shelf stays hidden and appears with its first book.
    - `from`: `Form 1`, `Form 3` or `Form 5`. Leave it out if the book suits primary learners.
    - Optional: `note` (what an adult should know first), `listen` (audiobook link) and `listenMinutes`.
 4. Run `npm test`. It names any entry with a missing detail or file.

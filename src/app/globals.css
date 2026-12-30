@@ -87,6 +87,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .library-results-heading{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:18px}
 .library-results-heading h1{font-size:clamp(30px,5vw,44px)}
 .library-results-heading p{color:var(--muted)}
+.library-results-heading .shelf-intro{flex-basis:100%;max-width:62ch}
 .library-active{display:flex;flex-wrap:wrap;gap:8px}
 .library-active a{background:var(--gold-soft)}
 .school-book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}

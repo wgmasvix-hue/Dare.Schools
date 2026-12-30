@@ -40,7 +40,7 @@ export default function LibrarySearch() {
           <button type="submit">Search</button>
         </form>
         <nav className="library-kinds" aria-label="Shelves">
-          <a href={libraryHref({ ...filters, shelf: "" })} onClick={follow} aria-current={current ? undefined : "true"}>All books</a>
+          <a href={libraryHref({ ...filters, shelf: "" })} onClick={follow} aria-current={current ? undefined : "true"}>Everything</a>
           {shelves.map((item) => <a key={item.slug} href={libraryHref({ ...filters, shelf: item.slug })} onClick={follow} aria-current={current === item ? "true" : undefined}><span aria-hidden="true">{item.icon}</span> {item.name}</a>)}
         </nav>
         <label className="library-primary"><input type="checkbox" checked={filters.primary} onChange={(event) => show(libraryHref({ ...filters, primary: event.target.checked }))} />Only books for primary school</label>
@@ -49,18 +49,19 @@ export default function LibrarySearch() {
       <section className="library-results">
         <div className="library-results-heading">
           <div>
-            <h2>{current?.name ?? "All books"}</h2>
-            <p role="status">{books.length} {books.length === 1 ? "book" : "books"}{query && ` for “${query}”`}</p>
+            <h2>{current?.name ?? "Everything"}</h2>
+            <p role="status">{books.length} {books.length === 1 ? "result" : "results"}{query && ` for “${query}”`}</p>
           </div>
+          {current?.intro && <p className="shelf-intro">{current.intro}</p>}
           {query && <div className="library-active"><a href={libraryHref({ ...filters, query: "" })} onClick={follow}>Clear search ✕</a></div>}
         </div>
         {books.length > 0
           ? <div className="school-book-grid">{books.map((book) => <BookCard book={book} key={book.id} />)}</div>
           : (
             <div className="library-message">
-              <b>No books found</b>
-              <p>This is a small library of {BOOKS.length} free books. Try one simple word, or look at every shelf.</p>
-              <a href={libraryHref({})} onClick={follow}>See all books</a>
+              <b>Nothing found</b>
+              <p>This is a small library. Try one simple word, or look at every shelf.</p>
+              <a href={libraryHref({})} onClick={follow}>See everything</a>
             </div>
           )}
       </section>
@@ -68,7 +69,7 @@ export default function LibrarySearch() {
       <section className="library-stewardship">
         <div>
           <h2>About these books</h2>
-          <p>They are free to read at Project Gutenberg or hear at LibriVox, and open on those websites. Most are old, and some show unfair attitudes of their time. The form on each book is our suggestion, so parents and teachers should check first. School textbooks and past papers are not here yet.</p>
+          <p>The storybooks and classics are free to read at Project Gutenberg or hear at LibriVox, and open on those websites. Most are old, and some show unfair attitudes of their time. The form on each book is our suggestion, so parents and teachers should check first. School textbooks and ZIMSEC past papers are not here yet.</p>
         </div>
       </section>
     </main>

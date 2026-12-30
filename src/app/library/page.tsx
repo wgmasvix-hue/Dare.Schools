@@ -4,7 +4,7 @@ import LibrarySearch from "./library-search";
 
 export const metadata: Metadata = {
   title: "Library",
-  description: "Free story books, African folktales, plays, life stories and audiobooks for school learners.",
+  description: "Free story books, African folktales, plays, life stories and audiobooks, plus links to official Cambridge past papers.",
   alternates: { canonical: "/library" },
 };
 

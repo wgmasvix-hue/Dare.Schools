@@ -19,7 +19,7 @@ export default function BookCard({ book }: { book: Book }) {
           {book.listenMinutes && <span>🎧 {listeningTime(book.listenMinutes)}</span>}
         </div>
         <div className="book-actions">
-          {book.read && <a href={book.read} target="_blank" rel="noopener noreferrer" aria-label={`Read ${book.title}`}>Read ↗</a>}
+          {book.read && <a href={book.read} target="_blank" rel="noopener noreferrer" aria-label={`${book.shelf === "cambridge" ? "Open" : "Read"} ${book.title}`}>{book.shelf === "cambridge" ? "Open" : "Read"} ↗</a>}
           {book.listen && <a href={book.listen} target="_blank" rel="noopener noreferrer" aria-label={`Listen to ${book.title}`}>Listen ↗</a>}
           <button type="button" aria-label={`${saved ? "Remove from" : "Save to"} my bookshelf: ${book.title}`} data-saved={saved} onClick={() => toggle(book.id)}>
             {saved ? "★ Saved" : "☆ Save"}

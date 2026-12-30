@@ -17,7 +17,7 @@ export type Book = {
   listenMinutes?: number;
 };
 
-export type Shelf = { slug: string; name: string; icon: string };
+export type Shelf = { slug: string; name: string; icon: string; intro?: string };
 
 /** A shelf appears on the site only when at least one book is on it. */
 export const SHELVES: Shelf[] = [
@@ -29,6 +29,10 @@ export const SHELVES: Shelf[] = [
   { slug: "plays-poems", name: "Plays and poems", icon: "🎭" },
   { slug: "real-lives", name: "Real lives", icon: "🌍" },
   { slug: "learn", name: "Science, maths and writing", icon: "🧪" },
+  {
+    slug: "cambridge", name: "Cambridge past papers", icon: "🎓",
+    intro: "For learners taking Cambridge exams, which are different from ZIMSEC. Papers open on Cambridge’s own website. Check your syllabus code with your teacher.",
+  },
 ];
 export const AUDIOBOOKS: Shelf = { slug: "audiobooks", name: "Audiobooks", icon: "🎧" };
 
