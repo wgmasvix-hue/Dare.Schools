@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
     <main className="legal-page">
       <article>
         <h1>Privacy</h1>
-        <p><b>Last updated:</b> 30 December 2026</p>
+        <p><b>Last updated:</b> 31 December 2026</p>
 
         <h2>The short version</h2>
         <p>You do not need an account. We do not ask for your name, age, school or phone number. We have no adverts and no trackers, and we do not sell information.</p>
@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
         <p>Vercel hosts this website. Like every web host, it receives your internet address, your browser type and the pages you open, and may keep them for a short time in its logs. The words you search for can be part of a page’s address, so please do not type private things into the search box.</p>
 
         <h2>Other websites</h2>
-        <p>Books, audiobooks, past papers and syllabuses open on other websites, such as Project Gutenberg, LibriVox, Cambridge International and ZIMSEC. Each has its own privacy rules. We do not tell them which page you came from.</p>
+        <p>Books, activities, past papers and syllabuses open on other websites, such as African Storybook, Book Dash, Siyavula, OpenStax, PhET, Project Gutenberg, LibriVox, Cambridge International and ZIMSEC. Each has its own privacy rules, and some count their visitors or offer accounts. You do not need an account to read what we link to. We do not tell them which page you came from.</p>
 
         <h2>Children</h2>
         <p>DARE Schools is made for children, so we ask for no personal information. If we ever offer accounts, we will ask a parent or guardian first and update this page. See <Link href="/safety">Stay safe</Link> for help and advice.</p>

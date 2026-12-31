@@ -9,13 +9,14 @@ const titles = (filters) => findBooks(books, filters).map((book) => book.title);
 
 test("every book in books.json is complete", () => {
   assert.equal(new Set(books.map((book) => book.id)).size, books.length, "two books share an id");
-  const known = new Set(["id", "title", "authors", "year", "shelf", "about", "from", "note", "read", "listen", "listenMinutes"]);
+  const known = new Set(["id", "title", "lang", "authors", "year", "shelf", "about", "from", "note", "read", "listen", "listenMinutes"]);
   for (const book of books) {
     const where = `book "${book.title ?? book.id}"`;
     for (const key of ["id", "title", "authors", "shelf", "about"]) assert.ok(typeof book[key] === "string" && book[key].trim(), `${where} needs "${key}"`);
     for (const key of Object.keys(book)) assert.ok(known.has(key), `${where} has an unknown detail "${key}"`);
     assert.ok(SHELVES.some((shelf) => shelf.slug === book.shelf), `${where} is on an unknown shelf`);
-    assert.ok(book.from === undefined || ["Form 1", "Form 3", "Form 5"].includes(book.from), `${where} has an unknown "from"`);
+    assert.ok(book.from === undefined || ["Form 1", "Form 2", "Form 3", "Form 4", "Form 5"].includes(book.from), `${where} has an unknown "from"`);
+    assert.equal(book.shelf === "shona-ndebele", ["sn", "nd"].includes(book.lang), `${where} needs "lang": "sn" or "nd" on the ChiShona and isiNdebele shelf`);
     assert.ok(book.read || book.listen, `${where} needs a "read" or "listen" link`);
     for (const link of [book.read, book.listen].filter(Boolean)) {
       if (link.startsWith("/")) assert.ok(existsSync(new URL(`public${link}`, root)), `${where}: public${link} is missing`);
@@ -36,6 +37,13 @@ test("search ignores case, accents and punctuation, and needs every word", () =>
   assert.deepEqual(titles({ query: "dolls house" }), ["A Doll’s House"]);
   assert.deepEqual(titles({ query: "jane zzz" }), []);
   assert.equal(titles({ query: " ( " }).length, books.length);
+});
+
+test("a search for a language finds its stories", () => {
+  const languages = (query) => [...new Set(findBooks(books, { query }).map((book) => book.lang))];
+  assert.deepEqual(languages("Shona"), ["sn"]);
+  assert.deepEqual(languages("Ndebele"), ["nd"]);
+  assert.deepEqual(languages("shona stories"), ["sn"]);
 });
 
 test("title matches come first", () => {

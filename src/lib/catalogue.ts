@@ -4,12 +4,14 @@
 export type Book = {
   id: string;
   title: string;
+  /** The language of the title when it is not English: ChiShona or isiNdebele. Screen readers need it. */
+  lang?: "sn" | "nd";
   authors: string;
   year?: number;
   shelf: string;
   about: string;
   /** Best from this form. Leave out for books that suit primary learners too. */
-  from?: "Form 1" | "Form 3" | "Form 5";
+  from?: "Form 1" | "Form 2" | "Form 3" | "Form 4" | "Form 5";
   /** What a parent or teacher should know first. */
   note?: string;
   read?: string;
@@ -22,13 +24,25 @@ export type Shelf = { slug: string; name: string; icon: string; intro?: string }
 /** A shelf appears on the site only when at least one book is on it. */
 export const SHELVES: Shelf[] = [
   { slug: "past-papers", name: "Past papers", icon: "✏️" },
-  { slug: "textbooks", name: "Textbooks", icon: "📘" },
+  {
+    slug: "shona-ndebele", name: "ChiShona and isiNdebele stories", icon: "💬",
+    intro: "Stories to read in ChiShona and isiNdebele, checked by African Storybook. They open on its website.",
+  },
+  { slug: "picture-books", name: "Picture books", icon: "🎨", intro: "Short English books for young children, made by Book Dash. They open on its website." },
+  {
+    slug: "textbooks", name: "Textbooks", icon: "📘",
+    intro: "Free textbooks from South Africa (Siyavula) and the United States (OpenStax). They were not written for ZIMSEC, so check your syllabus. South African Grade 8 is about Form 1.",
+  },
   { slug: "notes", name: "Teachers’ notes", icon: "📝" },
   { slug: "african-stories", name: "African stories", icon: "🦁" },
   { slug: "stories", name: "Novels and adventures", icon: "📖" },
   { slug: "plays-poems", name: "Plays and poems", icon: "🎭" },
   { slug: "real-lives", name: "Real lives", icon: "🌍" },
   { slug: "learn", name: "Science, maths and writing", icon: "🧪" },
+  {
+    slug: "activities", name: "Science and maths activities", icon: "🔬",
+    intro: "Experiments and games to try on the screen, made by PhET. They need the internet and work best on a bigger screen.",
+  },
   {
     slug: "cambridge", name: "Cambridge past papers", icon: "🎓",
     intro: "For learners taking Cambridge exams, which are different from ZIMSEC. Papers open on Cambridge’s own website. Check your syllabus code with your teacher.",

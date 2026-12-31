@@ -39,7 +39,7 @@ export default function ChildSafety() {
 
         <h2>For parents and teachers</h2>
         <ul>
-          <li>Books, audiobooks and past papers open on other websites, which we do not control. Those websites also hold material for adults, so please sit with younger children.</li>
+          <li>Books, audiobooks, activities and past papers open on other websites, which we do not control. Those websites also hold material for adults, so please sit with younger children.</li>
           <li>Use “Only books for primary school” in the library for younger readers. The suggested forms are a guide, so look at a book first.</li>
           <li>We removed the link to the Bernice AI tutor because Bernice is only for people aged 18 and over.</li>
         </ul>
