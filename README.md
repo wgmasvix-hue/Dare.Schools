@@ -81,6 +81,17 @@ The library is one file, `src/data/books.json`. Search runs in the browser, so i
 
 The first books are free classics from Project Gutenberg and recordings from LibriVox, chosen from the DARE Digital Library's lists. Except for African Myths (audio only), Calculus Made Easy and Relativity, their texts were scanned for racist words and unsuitable content; some were left out and others carry a note. The suggested forms need review by a teacher.
 
+### Where the other materials come from
+
+| Shelf | Source | Licence | Checked |
+| --- | --- | --- | --- |
+| `shona-ndebele` | [African Storybook](https://www.africanstorybook.org/), only stories it marks as approved | CC BY 4.0, two are CC BY-NC 3.0 | Text of each story read by Claude, not by a ChiShona or isiNdebele speaker. Stories about war, an abandoned child or a stranger with a baby were left out |
+| `picture-books` | [Book Dash](https://bookdash.org/books/) | CC BY 4.0 | Descriptions only |
+| `textbooks` | [Siyavula](https://www.siyavula.com/read), [OpenStax](https://openstax.org/) | Open licences, except Siyavula's two computer subjects, which are free to read only | Opens without an account; one chapter page of each |
+| `activities` | [PhET](https://phet.colorado.edu/) | Free to use | Each page opens |
+
+We link to these websites and copy nothing. `lang` (`sn` or `nd`) marks a title in ChiShona or isiNdebele. A Zimbabwean speaker and a teacher still need to review these shelves.
+
 ### Cambridge past papers
 
 The `cambridge` shelf links to each subject's official past-paper page. Never copy Cambridge papers into this project: Cambridge [does not allow them on any other website](https://help.cambridgeinternational.org/hc/en-gb/articles/203544371-Can-I-reproduce-Cambridge-past-examination-papers-on-the-school-s-website-my-website). Syllabus codes change, so check the links each year.
@@ -95,8 +106,8 @@ The `cambridge` shelf links to each subject's official past-paper page. Never co
    {"id":"form-2-algebra","title":"Form 2 algebra notes","authors":"T. Moyo","year":2027,"shelf":"notes","about":"Worked examples on simple equations.","from":"Form 1","read":"/materials/form-2-algebra.pdf"}
    ```
 
-   - `shelf`: `past-papers`, `textbooks`, `notes`, `african-stories`, `stories`, `plays-poems`, `real-lives`, `learn` or `cambridge`. An empty shelf stays hidden and appears with its first book.
-   - `from`: `Form 1`, `Form 3` or `Form 5`. Leave it out if the book suits primary learners.
+   - `shelf`: `past-papers`, `shona-ndebele`, `picture-books`, `textbooks`, `notes`, `african-stories`, `stories`, `plays-poems`, `real-lives`, `learn`, `activities` or `cambridge`. An empty shelf stays hidden and appears with its first book.
+   - `from`: `Form 1` to `Form 5`. Leave it out if the book suits primary learners.
    - Optional: `note` (what an adult should know first), `listen` (audiobook link) and `listenMinutes`.
 4. Run `npm test`. It names any entry with a missing detail or file.
 

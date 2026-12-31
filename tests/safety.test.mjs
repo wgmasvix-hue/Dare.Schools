@@ -6,7 +6,10 @@ const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
 
 // Look at a website carefully before adding it here: children will open it.
-const APPROVED_SITES = ["www.gutenberg.org", "librivox.org", "www.cambridgeinternational.org"];
+const APPROVED_SITES = [
+  "www.gutenberg.org", "librivox.org", "www.cambridgeinternational.org",
+  "www.africanstorybook.org", "bookdash.org", "www.siyavula.com", "openstax.org", "phet.colorado.edu",
+];
 
 test("books only open on approved websites", () => {
   for (const book of JSON.parse(read("src/data/books.json"))) {

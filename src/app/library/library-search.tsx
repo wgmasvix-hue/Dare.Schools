@@ -69,7 +69,7 @@ export default function LibrarySearch() {
       <section className="library-stewardship">
         <div>
           <h2>About these books</h2>
-          <p>The storybooks and classics are free to read at Project Gutenberg or hear at LibriVox, and open on those websites. Most are old, and some show unfair attitudes of their time. The form on each book is our suggestion, so parents and teachers should check first. School textbooks and ZIMSEC past papers are not here yet.</p>
+          <p>Everything here is free and opens on another website. The classics from Project Gutenberg and LibriVox are old, and some show unfair attitudes of their time. The form on each book is our suggestion, so parents and teachers should check first. Zimbabwean textbooks and ZIMSEC past papers are not here yet.</p>
         </div>
       </section>
     </main>

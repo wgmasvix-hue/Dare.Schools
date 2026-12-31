@@ -5,7 +5,7 @@ import { libraryHref, openShelves } from "@/lib/catalogue";
 const SHORTCUTS = [
   { label: "For primary school", hint: "Stories for younger readers", icon: "🦋", href: libraryHref({ primary: true }) },
   { label: "Audiobooks", hint: "Listen to a whole book", icon: "🎧", href: libraryHref({ shelf: "audiobooks" }) },
-  { label: "African stories", hint: "Anansi and other tales", icon: "🦁", href: libraryHref({ shelf: "african-stories" }) },
+  { label: "ChiShona and isiNdebele", hint: "Stories in our languages", icon: "💬", href: libraryHref({ shelf: "shona-ndebele" }) },
   { label: "O-Level prep", hint: "Topic by topic", icon: "🎯", href: "/exams" },
 ];
 
@@ -15,7 +15,7 @@ export default function Home() {
       <section className="home-hero">
         <div>
           <h1>Hello, <em>curious minds!</em></h1>
-          <p>Free books, audiobooks and O-Level revision for learners in Zimbabwe.</p>
+          <p>Free stories, textbooks, science activities and O-Level revision for learners in Zimbabwe.</p>
           <form className="search-box" action="/library" role="search">
             <label className="sr-only" htmlFor="home-query">Search books</label>
             <input id="home-query" name="q" type="search" maxLength={160} placeholder="Find a book or author" />
